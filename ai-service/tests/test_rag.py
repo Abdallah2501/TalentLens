@@ -3,7 +3,7 @@ from app import extraction, rag
 
 
 def test_score_redistributes_weight_when_experience_unknown(monkeypatch):
-    monkeypatch.setattr(rag.store, "load_chunks", lambda _: ["Java Spring Boot PostgreSQL React"])
+    monkeypatch.setattr(rag.store, "load_chunks", lambda _id, _hash=None: ["Java Spring Boot PostgreSQL React"])
     monkeypatch.setattr(rag.store, "search", lambda *_args, **_kwargs: [("Java Spring Boot", .4)])
     monkeypatch.setattr(rag.extraction, "extract_skills", lambda _: ["Java", "Spring Boot", "PostgreSQL", "React"])
     monkeypatch.setattr(rag.extraction, "extract_experience_years", lambda _: None)
@@ -18,13 +18,13 @@ def test_score_redistributes_weight_when_experience_unknown(monkeypatch):
 
 
 def test_candidate_name_does_not_change_score(monkeypatch):
-    monkeypatch.setattr(rag.store, "load_chunks", lambda _: ["Java Spring Boot PostgreSQL React"])
+    monkeypatch.setattr(rag.store, "load_chunks", lambda _id, _hash=None: ["Java Spring Boot PostgreSQL React"])
     monkeypatch.setattr(rag.store, "search", lambda *_args, **_kwargs: [("Java Spring Boot", .4)])
     monkeypatch.setattr(rag.extraction, "extract_experience_years", lambda _: 2.0)
     monkeypatch.setattr(rag.llm, "explain", lambda *_: "Explication")
     job = JobOffer(title="Dev", description="Backend Java Spring Boot", required_skills=["Java", "Spring Boot"], min_experience_years=1)
     score = rag.match(MatchRequest(resume_id=1, job=job)).score
     # The real skill extractor sees the same relevant content with a different name.
-    monkeypatch.setattr(rag.store, "load_chunks", lambda _: ["Amina El Amrani. Java Spring Boot PostgreSQL React"])
+    monkeypatch.setattr(rag.store, "load_chunks", lambda _id, _hash=None: ["Amina El Amrani. Java Spring Boot PostgreSQL React"])
     changed_name_score = rag.match(MatchRequest(resume_id=1, job=job)).score
     assert changed_name_score == score
