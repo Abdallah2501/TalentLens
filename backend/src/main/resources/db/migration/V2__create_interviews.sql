@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS interviews (
+  id BIGSERIAL PRIMARY KEY,
+  application_id BIGINT NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
+  scheduled_at TIMESTAMPTZ NOT NULL,
+  type VARCHAR(32) NOT NULL,
+  location_or_link VARCHAR(500) NOT NULL,
+  cancelled BOOLEAN NOT NULL DEFAULT FALSE
+);

@@ -1,0 +1,2 @@
+EN
+Java, Spring Boot, PostgreSQL, Docker, REST APIs and Hibernate; 2020 - 2024

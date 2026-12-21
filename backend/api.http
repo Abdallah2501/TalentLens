@@ -1,0 +1,18 @@
+@base = http://localhost:8080
+@recruiter = {{recruiterToken}}
+
+### Connexion recruteur
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email":"recruteur@recrutement.ma","password":"Recruteur@12345"}
+
+### Offres publiques
+GET {{base}}/api/jobs
+
+### Statistiques recruteur
+GET {{base}}/api/recruiter/stats
+Authorization: Bearer {{recruiter}}
+
+### Santé
+GET {{base}}/actuator/health

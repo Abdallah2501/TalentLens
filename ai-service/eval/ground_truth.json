@@ -1,0 +1,21 @@
+{
+  "cv_skills": {
+    "java_backend_fr": ["Java", "Spring Boot", "PostgreSQL", "Docker", "REST", "Hibernate"],
+    "java_backend_en": ["Java", "Spring Boot", "PostgreSQL", "Docker", "REST", "Hibernate"],
+    "java_junior": ["Java", "Spring Boot", "PostgreSQL"],
+    "java_senior": ["Java", "Spring Boot", "PostgreSQL", "Kubernetes"],
+    "react_front_fr": ["React", "TypeScript", "JavaScript", "HTML", "CSS"],
+    "react_front_en": ["React", "TypeScript", "JavaScript", "CSS"],
+    "data_ai_fr": ["Python", "Machine Learning", "NLP", "Pandas", "PyTorch", "RAG", "PostgreSQL"],
+    "data_ai_en": ["Python", "TensorFlow", "scikit-learn", "NLP", "SQL"],
+    "off_topic_fr": [],
+    "off_topic_en": [],
+    "general_junior": ["Python", "Git"],
+    "general_senior": ["AWS", "Agile"]
+  },
+  "jobs": [
+    {"id": "java_backend", "title": "Développeur Java backend", "description": "Construire des services backend Java Spring Boot et API REST avec PostgreSQL", "skills": ["Java", "Spring Boot", "PostgreSQL", "Docker"], "min_experience_years": 2, "ranking": ["java_senior", "java_backend_en", "java_backend_fr", "java_junior", "general_senior", "general_junior", "data_ai_en", "data_ai_fr", "react_front_en", "react_front_fr", "off_topic_en", "off_topic_fr"]},
+    {"id": "react_frontend", "title": "Développeur frontend React", "description": "Créer des interfaces utilisateur React TypeScript JavaScript accessibles", "skills": ["React", "TypeScript", "JavaScript", "CSS"], "min_experience_years": 1, "ranking": ["react_front_en", "react_front_fr", "java_senior", "java_backend_en", "java_backend_fr", "data_ai_en", "data_ai_fr", "general_senior", "general_junior", "java_junior", "off_topic_en", "off_topic_fr"]},
+    {"id": "data_ai", "title": "Ingénieur data et IA", "description": "Développer des modèles de machine learning NLP en Python avec les outils data", "skills": ["Python", "Machine Learning", "NLP", "Pandas"], "min_experience_years": 2, "ranking": ["data_ai_en", "data_ai_fr", "java_senior", "general_senior", "java_backend_en", "java_backend_fr", "java_junior", "general_junior", "react_front_en", "react_front_fr", "off_topic_en", "off_topic_fr"]}
+  ]
+}

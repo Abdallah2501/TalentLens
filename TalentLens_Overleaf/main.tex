@@ -1,0 +1,1956 @@
+% TalentLens — Rapport de projet de fin d'année
+% Compiler avec pdfLaTeX sur Overleaf. Les images sont à la racine.
+\documentclass[12pt,a4paper,oneside,openany]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs,longtable,array,ragged2e}
+\usepackage{setspace}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\graphicspath{{./}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0.8cm}
+\setlength{\parskip}{0.2em}
+\captionsetup{font=small,labelfont=bf}
+\begin{document}
+% Page de garde : compléter les champs entre crochets.
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering
+{\Large\bfseries [EMSI]\par}
+\vspace{0.5cm}
+{\large 5\textsuperscript{e} année en Ingénierie Informatique et Réseaux\par}
+{\large Option DSI --- Développement et Systèmes d'Information\par}
+\vspace{1.4cm}
+{\LARGE\bfseries PROJET DE FIN D'ANNÉE\par}
+\vspace{0.7cm}
+\IfFileExists{logo.png}{\includegraphics[width=0.32\textwidth]{logo.png}\par}{}
+\vspace{0.7cm}
+{\Huge\bfseries TalentLens\par}
+\vspace{0.4cm}
+{\Large Plateforme web intelligente de gestion du recrutement\par}
+\vfill
+{\large\bfseries Réalisé par\par}
+{\large Abdallah Bencherki\par Ilyas Bouachra\par}
+\vspace{0.6cm}
+{\large\bfseries Encadrant pédagogique\par}
+{\large Omar El Beggar\par}
+\vfill
+{\large Année universitaire : 2026 / 2027\par}
+\end{titlepage}
+\clearpage
+\pagenumbering{roman}
+\onehalfspacing
+
+\chapter*{Dédicaces}
+\addcontentsline{toc}{chapter}{Dédicaces}
+\section*{Abdallah Bencherki}
+Je dédie ce travail à mes chers parents, pour leur amour, leurs sacrifices et leur soutien tout au long de mon parcours. Merci d’avoir toujours cru en moi et de m’avoir donné la force de poursuivre mes ambitions.
+
+À ma famille, pour ses encouragements et sa présence dans les moments importants de ma vie.
+
+À mes amis et à toutes les personnes qui m’ont soutenu et encouragé durant mes études.
+
+Je dédie également ce projet à mon binôme, Ilyas Bouachra, avec qui j’ai partagé les efforts, les défis et la satisfaction d’accomplir ce travail.
+
+\begin{flushright}Abdallah Bencherki\end{flushright}
+\clearpage
+\section*{Ilyas Bouachra}
+Je dédie ce travail à mes parents, en témoignage de ma profonde reconnaissance pour leur amour inconditionnel, leurs sacrifices et leurs encouragements. Leur confiance m’a accompagné à chaque étape de mon parcours académique.
+
+À ma famille, pour son soutien et sa bienveillance.
+
+À mes amis et à mes proches, qui ont contribué à rendre ces années d’études riches en expériences et en souvenirs.
+
+Enfin, à mon binôme, Abdallah Bencherki, pour notre collaboration, notre engagement et les efforts partagés tout au long de la réalisation de TalentLens.
+
+\begin{flushright}Ilyas Bouachra\end{flushright}
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Au terme de la réalisation de notre projet de fin d’année, nous tenons à exprimer notre profonde gratitude à toutes les personnes qui nous ont accompagnés et soutenus tout au long de ce travail.
+
+Nous adressons tout particulièrement nos sincères remerciements à notre encadrant pédagogique, Monsieur Omar El Beggar, pour son accompagnement, sa disponibilité et ses précieux conseils. Ses orientations et ses remarques nous ont aidés à structurer notre démarche, à approfondir notre réflexion et à progresser dans les différentes étapes de conception et de réalisation de notre projet. Nous lui sommes reconnaissants pour la confiance qu’il nous a accordée et pour sa contribution à notre apprentissage.
+
+Nous exprimons également notre reconnaissance à l’ensemble des enseignants qui ont assuré notre formation. Les connaissances et les compétences qu’ils nous ont transmises ont constitué une base essentielle pour mener à bien ce projet et relever les défis techniques rencontrés pendant sa réalisation.
+
+Nous adressons une pensée particulière à nos familles, pour leur soutien constant, leur patience et leurs encouragements. Leur présence et leur confiance nous ont donné la motivation nécessaire pour poursuivre nos efforts tout au long de notre parcours universitaire.
+
+Nous remercions aussi nos amis et nos collègues pour leurs encouragements, leurs échanges et leur soutien. Les discussions et les retours partagés ont enrichi notre expérience et contribué à notre progression.
+
+Enfin, nous souhaitons souligner l’importance du travail d’équipe dans l’aboutissement de ce projet. Notre collaboration nous a permis de partager nos compétences, de résoudre ensemble les difficultés et de développer une méthode de travail fondée sur l’écoute, la responsabilité et l’entraide. La réalisation de TalentLens représente pour nous une expérience formatrice et une étape importante dans notre parcours académique.
+
+À toutes celles et ceux qui ont contribué, directement ou indirectement, à la réalisation de ce projet, nous exprimons notre sincère reconnaissance.
+
+Abdallah Bencherki et Ilyas Bouachra
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+La digitalisation des ressources humaines transforme les méthodes de recrutement et offre de nouvelles possibilités pour améliorer la gestion des candidatures. Face à la diversité des profils et au volume des CV, les recruteurs ont besoin d’outils permettant de faciliter l’analyse des compétences et le suivi des candidats.
+
+Dans ce contexte, notre projet de fin d’année consiste à concevoir et à développer TalentLens, une plateforme web intelligente de gestion du recrutement. Elle permet aux candidats de rechercher des offres, de déposer leurs candidatures et de suivre leur évolution. Les recruteurs peuvent publier des offres, consulter les CV et gérer les décisions de recrutement.
+
+TalentLens intègre un service d’intelligence artificielle qui analyse les CV et évalue leur compatibilité avec les exigences des offres. Cette évaluation repose sur les compétences, l’expérience professionnelle et la similarité sémantique. La plateforme propose également un assistant conversationnel utilisant l’approche RAG (Retrieval-Augmented Generation) pour fournir des réponses contextualisées à partir des documents disponibles.
+
+Sur le plan technique, la solution repose sur React et TypeScript pour le frontend, Spring Boot pour le backend et FastAPI pour le service d’intelligence artificielle. PostgreSQL et pgvector assurent le stockage des données et la recherche vectorielle. Docker facilite le déploiement des services.
+
+Ce projet nous a permis de développer nos compétences en ingénierie logicielle, en développement web et en intelligence artificielle, tout en proposant une solution qui accompagne les recruteurs dans leur prise de décision.
+
+Mots-clés — Recrutement intelligent, intelligence artificielle, analyse de CV, RAG, React, Spring Boot, PostgreSQL.
+\clearpage
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+The digital transformation of human resources is reshaping recruitment practices and creating new opportunities for application management. With the diversity of professional profiles and the growing volume of CVs, recruiters need tools that facilitate skills assessment and candidate tracking.
+
+In this context, our final-year project focuses on the design and development of TalentLens, an intelligent web platform for recruitment management. It enables candidates to search for job opportunities, submit applications, and track their progress. Recruiters can publish job offers, review CVs, and manage recruitment decisions.
+
+TalentLens integrates an artificial intelligence service that analyzes CVs and evaluates their compatibility with job requirements. This assessment considers professional skills, work experience, and semantic similarity. The platform also features a conversational assistant based on the Retrieval-Augmented Generation (RAG) approach, which provides contextualized answers using available documents.
+
+From a technical perspective, the solution uses React and TypeScript for the frontend, Spring Boot for the backend, and FastAPI for the artificial intelligence service. PostgreSQL and pgvector support data storage and vector searches. Docker facilitates service deployment.
+
+This project allowed us to strengthen our skills in software engineering, web development, and artificial intelligence while developing a solution designed to support recruiters in their decision-making process.
+
+Keywords — Intelligent recruitment, artificial intelligence, CV analysis, RAG, React, Spring Boot, PostgreSQL.
+\clearpage
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\listoftables
+\clearpage\pagenumbering{arabic}
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+Le recrutement implique la collecte de candidatures, la comparaison de parcours et le suivi de décisions. Lorsque les informations sont réparties entre plusieurs outils, leur consultation devient plus difficile. La diversité des formulations dans les CV complique également l’identification des compétences recherchées.
+
+Nous nous sommes intéressés à la question suivante. Comment centraliser le processus de recrutement tout en fournissant au recruteur une analyse explicable des candidatures et au candidat une vision claire de son suivi ?
+
+Pour répondre à cette problématique, nous avons conçu TalentLens, une plateforme web qui réunit la gestion des offres, des candidatures et des entreprises. Elle intègre un service d’analyse des CV ainsi qu’un assistant conversationnel capable de rechercher des informations dans les sources autorisées.
+
+Le premier chapitre présente le cadre du projet et la démarche de développement. Le deuxième spécifie les besoins et les acteurs. Le troisième décrit la conception UML, les données et l’architecture. Le quatrième expose l’environnement de réalisation, les interfaces et les vérifications effectuées.
+
+\chapter{Présentation du cadre du projet}
+\section{Introduction}
+La gestion des recrutements mobilise plusieurs acteurs et des informations de nature différente. Une offre décrit un besoin, tandis que les CV présentent des parcours dont la structure et le vocabulaire varient. Nous avons choisi de travailler sur cette difficulté en concevant TalentLens, une plateforme web de gestion et d’assistance au recrutement.
+
+Ce chapitre décrit les pratiques auxquelles répond le projet, les limites identifiées et la démarche retenue pour construire la solution. Le planning présenté constitue une proposition de répartition du travail.
+
+\section{Étude de l’existant}
+\subsection{Description de l’existant}
+Dans un processus de recrutement classique, le recruteur rédige une annonce, la diffuse puis recueille les candidatures. Les CV peuvent être reçus par courrier électronique ou par l’intermédiaire d’une plateforme. Le recruteur examine les documents, vérifie les compétences demandées et organise les entretiens avec les profils retenus.
+
+Le candidat recherche des offres correspondant à ses objectifs, transmet son dossier et attend une réponse. Lorsque plusieurs outils interviennent, les échanges et les changements de statut peuvent être conservés dans des espaces différents.
+
+\subsection{Critique de l’existant}
+La lecture manuelle des CV est sensible au volume des candidatures et à leur hétérogénéité. Deux profils proches peuvent employer des termes différents pour décrire une même compétence. Une recherche fondée uniquement sur des mots exacts risque alors d’ignorer des éléments pertinents.
+
+La dispersion des informations rend également le suivi plus difficile. Le candidat peut manquer de visibilité sur son dossier, tandis que le recruteur doit retrouver les documents et les décisions associés à une offre. La centralisation soulève en parallèle une exigence de confidentialité, car les CV contiennent des données personnelles.
+
+\subsection{Solution proposée}
+TalentLens regroupe les offres, les candidatures et leur suivi dans une application accessible depuis un navigateur. Trois rôles structurent l’accès aux fonctionnalités. Le candidat consulte les annonces et dépose son CV. Le recruteur publie les offres, examine les dossiers et met à jour les décisions. L’administrateur gère les comptes et les entreprises.
+
+Un service Python complète l’application en extrayant les informations utiles des CV et en calculant un score de compatibilité. Le résultat est accompagné d’éléments explicatifs destinés au recruteur. Le score ne constitue pas une décision automatique de recrutement.
+
+Nous avons également intégré un assistant conversationnel capable de s’appuyer sur les offres et les documents d’entreprise autorisés. Cette fonctionnalité répond au besoin de retrouver une information sans parcourir manuellement plusieurs documents. Le choix d’une architecture composée de services permet de faire évoluer séparément l’interface, la gestion métier et l’analyse documentaire.
+
+\section{Choix du modèle de développement}
+Nous retenons une démarche itérative et incrémentale inspirée des principes agiles. Elle permet de livrer une fonctionnalité utilisable à chaque étape, puis de l’ajuster après vérification. Cette organisation convient au projet parce que les traitements documentaires et les interactions entre services nécessitent des essais progressifs.
+
+Nous commençons par l’analyse des besoins et la conception des données. L’authentification et les rôles constituent ensuite la base des parcours utilisateurs. Les offres et les candidatures sont développées avant l’intégration de l’analyse des CV, puis de l’assistant documentaire. Les tests accompagnent ces étapes afin de repérer les défauts d’intégration au plus tôt.
+
+Une organisation strictement séquentielle aurait facilité la fixation des jalons, mais aurait repoussé certaines vérifications à la fin du projet. La démarche retenue permet de réviser les choix techniques lorsque les résultats d’un essai révèlent une difficulté.
+
+\section{Planning prévisionnel}
+Le tableau suivant propose une répartition sur douze semaines. Les périodes peuvent être ajustées pour correspondre au calendrier réel du PFA. Les activités de test et de documentation peuvent se poursuivre pendant plusieurs itérations.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.42\textwidth}>{\RaggedRight\arraybackslash}p{0.19\textwidth}>{\RaggedRight\arraybackslash}p{0.32\textwidth}@{}}
+\caption{Planning prévisionnel proposé}\label{tab-1}\\
+\toprule
+\textbf{Activité} & \textbf{Période} & \textbf{Livrable attendu} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Activité} & \textbf{Période} & \textbf{Livrable attendu} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Analyse de l’existant et des besoins & S1--S2 & Spécification des besoins \\
+Conception UML et données & S3 & Diagrammes et modèle relationnel \\
+Authentification et rôles & S4 & Accès aux espaces utilisateurs \\
+Offres et candidatures & S5--S6 & Parcours de recrutement \\
+Extraction et analyse des CV & S7--S8 & Score et éléments explicatifs \\
+Assistant et documents & S9 & Recherche documentaire \\
+Interface et ergonomie & S10 & Interfaces harmonisées \\
+Tests et corrections & S11 & Vérification des parcours \\
+Rapport et présentation & S12 & Documentation finale \\
+\end{longtable}
+\endgroup
+\section{Analyse approfondie du processus de recrutement}
+Le processus commence par la définition du besoin. Le recruteur traduit ce besoin en une offre qui précise le contexte du poste, les missions et les compétences recherchées. Une annonce imprécise entraîne des difficultés en aval, car le candidat ignore les critères importants et le moteur dispose de peu d’éléments pour comparer les profils. La qualité de la description constitue donc une condition de qualité du classement.
+
+Après publication, le candidat consulte les opportunités et sélectionne celle qui correspond à son parcours. Le dépôt associe le compte connecté, l’offre et un fichier de CV. La confirmation doit permettre au candidat de savoir que son dossier a été reçu, même si son analyse n’est pas encore disponible. Le recruteur retrouve ensuite les dossiers dans l’espace associé à son entreprise.
+
+La décision finale repose sur plusieurs éléments. Une compétence détectée dans le CV constitue un indice à vérifier à la lecture du document, tandis qu’une compétence absente peut avoir été formulée autrement. L’entretien permet de préciser les responsabilités réellement exercées. Cette distinction évite de confondre la pertinence d’un document avec la valeur professionnelle d’une personne.
+
+\section{Limites des méthodes de comparaison}
+Une comparaison par mots exacts est facile à expliquer. Elle fonctionne lorsque l’annonce et le CV emploient les mêmes termes, par exemple « Google Ads ». Elle devient moins fiable lorsque le candidat utilise une abréviation, une traduction ou une formulation décrivant une activité équivalente. Un catalogue de compétences réduit certaines différences de vocabulaire sans pouvoir couvrir tous les métiers.
+
+La comparaison sémantique représente des textes sous forme de vecteurs et mesure leur proximité. Elle peut retrouver une phrase décrivant le pilotage de campagnes lorsqu’une offre évoque l’acquisition payante. Une proximité élevée demeure ambiguë si deux activités partagent des mots génériques. La recherche de passages doit être associée à une vérification de leur sens et à une lecture humaine.
+
+L’association des deux approches répond à ces limites. Les mentions explicites sont privilégiées et les passages proches sont examinés lorsque la mention exacte manque. Une explication accompagne le score afin que le recruteur puisse identifier les critères retenus et les points nécessitant une vérification.
+
+\section{Périmètre et parties prenantes}
+Le périmètre fonctionnel couvre la publication des offres, la consultation des opportunités, le dépôt des dossiers, leur analyse et le suivi des statuts. Il inclut aussi la gestion des entreprises, des profils et des documents utilisés par l’assistant. Le projet se concentre sur un environnement de démonstration web accessible par navigateur.
+
+Le candidat attend une recherche simple, des formulaires compréhensibles et un suivi transparent. Le recruteur recherche des dossiers comparables, les preuves associées à une compétence et une vue claire des décisions. L’administrateur intervient dans la gestion des comptes et des entreprises afin de maintenir une organisation cohérente des accès.
+
+Les critères d’acceptation doivent être définis pour chaque parcours. Une offre publiée doit être visible dans la recherche publique. Une candidature valide doit apparaître dans l’espace du candidat et dans celui du recruteur autorisé. Un utilisateur extérieur au périmètre d’une entreprise ne doit pas pouvoir consulter ses documents privés.
+
+\section{Comparaison des modèles de développement}
+Le cycle en cascade organise le travail en phases successives de spécification, conception, réalisation et validation. Il fournit des jalons faciles à documenter lorsque les besoins sont stables. Dans notre contexte, les limites de l’extraction PDF et les variations du vocabulaire imposent cependant de tester tôt les choix techniques.
+
+Une démarche itérative permet de développer un premier parcours complet, puis d’y ajouter des capacités. Une première itération peut réunir l’authentification et les rôles. Une deuxième peut couvrir les offres et les candidatures. Une troisième peut intégrer le traitement documentaire et l’affichage des résultats. Chaque incrément fournit un ensemble de fonctions vérifiables.
+
+Le choix retenu reste une organisation inspirée des principes agiles. Le planning présenté dans ce rapport sert de cadre prévisionnel. Les ajustements doivent être consignés avec leur cause, par exemple une difficulté d’intégration de la base vectorielle ou la correction d’un contrôle d’accès.
+
+\section{Découpage des travaux et dépendances}
+La conception des entités précède la création des migrations car les relations structurent les opérations de persistance. La définition des rôles précède les écrans protégés afin que les parcours soient cohérents avec les autorisations du backend. La publication d’une offre doit fonctionner avant de tester le dépôt d’une candidature.
+
+L’analyse dépend de la disponibilité du fichier et des critères de l’offre. La recherche documentaire dépend de l’importation et de l’indexation des documents. Ces dépendances imposent un ordre technique, même lorsque plusieurs écrans ou services sont développés en parallèle.
+
+La validation finale combine des tests isolés et des parcours complets. Une vérification de l’API seule ne révèle pas nécessairement un problème de présentation des erreurs dans l’interface. Inversement, une interface fonctionnelle sur un exemple ne prouve pas que les permissions sont correctement appliquées à une requête directe.
+
+\section{Analyse des risques du projet}
+Le premier risque concerne la qualité des données d’entrée. Un CV incomplet ou difficile à extraire peut entraîner une évaluation peu informative. Pour réduire ce risque, le parcours prévoit le stockage du document original et l’accès aux détails d’analyse. Le recruteur peut comparer les résultats aux éléments du dossier.
+
+Le deuxième risque concerne la dépendance entre services. Une panne du moteur d’encodage peut empêcher l’analyse alors que le backend et l’interface restent disponibles. La séparation du dépôt et de l’analyse limite l’impact immédiat sur le candidat. Le suivi de l’état technique permet d’identifier les dossiers à reprendre.
+
+Le troisième risque porte sur les données personnelles. Une mauvaise configuration des droits ou un partage excessif des documents peut exposer des informations sensibles. Les contrôles de propriété, la limitation des sources et la gestion des secrets doivent être vérifiés à chaque évolution. Les essais doivent employer des données fictives.
+
+\section{Conclusion}
+L’étude de l’existant a mis en évidence les difficultés liées à la dispersion des dossiers et à la comparaison des profils. Nous avons proposé une plateforme qui centralise les opérations et assiste l’analyse des CV. Le chapitre suivant précise les besoins auxquels la solution doit répondre.
+
+\chapter{Spécification des besoins}
+\section{Introduction}
+La spécification décrit les fonctionnalités attendues et les contraintes de qualité de TalentLens. Nous distinguons les besoins fonctionnels, qui décrivent les actions possibles, des besoins non fonctionnels, qui concernent notamment la sécurité, la lisibilité et la disponibilité des services.
+
+\section{Spécification des besoins fonctionnels}
+\subsection{Gestion des utilisateurs}
+Un visiteur peut créer un compte candidat et se connecter. Après authentification, l’application détermine son rôle et affiche les fonctions correspondantes. L’utilisateur peut demander la réinitialisation de son mot de passe selon le mécanisme prévu par la plateforme. L’administrateur peut créer des comptes et activer ou désactiver leur accès.
+
+\subsection{Gestion des offres}
+Le recruteur peut créer une offre avec un intitulé, une description, une localisation, un type de contrat, des compétences attendues et une expérience minimale. Une offre peut être enregistrée comme brouillon, publiée ou clôturée. Le candidat consulte les offres publiées et affine sa recherche à l’aide des filtres disponibles.
+
+\subsection{Gestion des candidatures}
+Le candidat sélectionne une offre et transmet un CV PDF, éventuellement accompagné d’une lettre de motivation. Le système vérifie notamment que l’offre est ouverte et que le candidat n’a pas déjà postulé. Le recruteur consulte les dossiers autorisés, met à jour leur statut et peut planifier un entretien. La gestion des entretiens vérifie le recruteur propriétaire de l’offre. Pour les candidatures, certains contrôles autorisent aussi les recruteurs de la même entreprise.
+
+\subsection{Analyse des CV}
+Après le dépôt, un traitement asynchrone extrait le texte du CV et prépare son indexation. Le service d’analyse compare les éléments du document aux exigences de l’offre. Le recruteur peut consulter le score, les compétences détectées et les explications disponibles. Une analyse en échec peut être relancée par un utilisateur autorisé.
+
+\subsection{Gestion des entreprises et des documents}
+L’administrateur gère les informations des entreprises et les associations avec les recruteurs. Des documents peuvent être importés et indexés. Leur visibilité est définie afin de limiter l’accès aux informations internes. L’état d’indexation permet de distinguer les documents en attente, traités ou en erreur.
+
+\subsection{Assistant conversationnel}
+L’utilisateur connecté peut ouvrir une conversation et choisir un mode de questionnement. Le mode automatique oriente la demande selon son contenu. Les autres modes permettent de cibler les documents, les offres ou les conseils généraux. Lorsque des sources sont disponibles, elles accompagnent la réponse.
+
+\section{Spécification des besoins non fonctionnels}
+L’interface doit rester utilisable sur ordinateur, tablette et téléphone. Les libellés des champs, le contraste et le focus clavier doivent faciliter la navigation. Les animations restent courtes et respectent la préférence de réduction des mouvements.
+
+Les accès doivent être contrôlés selon le rôle et la propriété des ressources. Les mots de passe sont conservés sous forme hachée. Les documents privés et les résultats de classement ne doivent être accessibles qu’aux utilisateurs autorisés. Les secrets de configuration restent en dehors du code publié.
+
+Les traitements d’analyse peuvent prendre plus de temps qu’une requête ordinaire. Nous séparons donc la confirmation du dépôt du calcul du score. L’interface doit rendre l’état du traitement visible et afficher les erreurs de manière compréhensible.
+
+\section{Présentation des cas d’utilisation}
+\subsection{Présentation des acteurs}
+Le visiteur consulte les offres publiques et peut créer un compte. Le candidat authentifié gère son profil, dépose des candidatures et suit leur évolution. Le recruteur gère les offres et les dossiers auxquels il est autorisé à accéder. L’administrateur supervise les comptes et les entreprises. Les utilisateurs authentifiés disposent également de l’assistant selon leurs droits.
+
+\subsection{Description des cas d’utilisation}
+Les tableaux suivants décrivent les scénarios principaux. Les préconditions indiquent ce qui doit être vérifié avant l’opération. Les scénarios alternatifs précisent les situations où le parcours nominal ne peut pas aboutir.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Description du cas d’utilisation « Déposer une candidature »}\label{tab-2}\\
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Acteur & Candidat \\
+Objectif & Transmettre un dossier pour une offre publiée. \\
+Préconditions & Compte connecté, offre publiée. \\
+Postconditions & Candidature enregistrée et analyse demandée. \\
+Scénario nominal & Sélectionner l’offre, joindre le PDF, valider le dépôt et afficher la confirmation. \\
+Scénario alternatif & Le fichier est invalide, l’offre est clôturée ou un dossier existe déjà. Le système affiche une erreur. \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Description du cas d’utilisation « Publier une offre »}\label{tab-3}\\
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Acteur & Recruteur \\
+Objectif & Rendre une annonce accessible aux candidats. \\
+Préconditions & Recruteur connecté et autorisé à gérer l’offre. \\
+Postconditions & Offre publiée. \\
+Scénario nominal & Renseigner les données, enregistrer l’offre et demander sa publication. \\
+Scénario alternatif & Les données sont invalides ou les droits insuffisants. La publication est refusée. \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Description du cas d’utilisation « Interroger l’assistant »}\label{tab-4}\\
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Élément} & \textbf{Description} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Acteur & Utilisateur authentifié \\
+Objectif & Obtenir une réponse à une question professionnelle. \\
+Préconditions & Session valide et accès aux sources concernées. \\
+Postconditions & Message et réponse conservés si le traitement aboutit. \\
+Scénario nominal & Saisir la question, rechercher le contexte utile, générer et afficher la réponse. \\
+Scénario alternatif & Aucune source pertinente ou service indisponible. Signaler la limite ou l’erreur. \\
+\end{longtable}
+\endgroup
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{cas-utilisation.png}
+\caption{Diagramme global des cas d’utilisation}
+\label{fig-1}
+\end{figure}
+Ce diagramme présente les interactions des visiteurs, candidats, recruteurs et administrateurs avec TalentLens. Il situe les fonctions accessibles à chaque rôle, de la consultation des offres à la gestion des comptes et des documents.
+
+Le diagramme global rassemble les interactions principales avec la plateforme. Les associations indiquent les actions accessibles à chaque acteur. Les fonctionnalités de gestion restent soumises aux contrôles d’autorisation du serveur.
+
+\section{Authentification et contrôle des accès}
+L’utilisateur fournit ses identifiants à l’interface de connexion. Le backend vérifie le compte et le mot de passe, puis délivre un jeton si les informations sont valides. Les requêtes protégées transmettent ce jeton au serveur, qui établit l’identité et le rôle avant d’exécuter les opérations métier.
+
+La distinction entre authentification et autorisation est essentielle. Un jeton valide identifie un utilisateur, mais ne lui donne pas accès à toutes les candidatures. Les services contrôlent aussi la relation entre le recruteur et l’entreprise de l’offre. Une ressource inaccessible peut être présentée comme introuvable afin de limiter la divulgation d’informations.
+
+La réinitialisation du mot de passe suit un parcours séparé. En démonstration, le serveur crée un jeton valable une heure et l’affiche dans les journaux du backend. Aucun envoi de courrier électronique n’est intégré à ce parcours. Le compteur de connexion bloque temporairement une adresse après cinq échecs. Il est conservé en mémoire dans chaque instance du backend.
+
+\section{Recherche et publication des offres}
+La recherche publique porte sur les offres publiées. Le service accepte une requête textuelle ainsi que des critères de localisation, de contrat, d’expérience et de compétence. Les valeurs textuelles sont normalisées avant leur transmission au dépôt. La pagination évite de charger simultanément toutes les offres.
+
+Le recruteur crée initialement un brouillon associé à une entreprise. La publication vérifie cette association et le statut de l’offre. Une offre clôturée ne peut plus être modifiée par le parcours de mise à jour. Ces règles assurent une distinction entre la préparation interne et la diffusion aux candidats.
+
+La recherche doit être testée avec un filtre isolé puis avec plusieurs critères. Une combinaison trop restrictive peut ne produire aucun résultat. L’interface doit conserver les critères saisis et proposer une manière simple de les réinitialiser. Le nombre de résultats ne permet pas, à lui seul, de conclure qu’une offre pertinente n’existe pas.
+
+\section{Dépôt et suivi d’une candidature}
+Le dépôt vérifie que l’offre existe et qu’elle est publiée. Le service recherche ensuite une candidature du même candidat pour cette offre. Un doublon entraîne un conflit. Le fichier PDF est stocké et ses références sont associées à la nouvelle candidature avec la lettre éventuelle.
+
+Le statut initial et une entrée d’historique sont enregistrés. Une notification informe le recruteur de la nouvelle candidature. Un événement est publié pour déclencher l’analyse après validation de la transaction. Cette organisation évite de démarrer l’analyse d’une candidature qui n’aurait pas été enregistrée.
+
+Lors d’une modification de statut, le serveur vérifie les droits de gestion et refuse une modification vers le statut déjà présent. L’historique conserve le changement et le candidat reçoit une notification. Les statuts métier et les états techniques de l’analyse restent distincts afin qu’une erreur d’indexation ne soit pas interprétée comme un refus.
+
+\section{Gestion des erreurs et besoins non fonctionnels}
+Une erreur de saisie doit indiquer le champ concerné et préserver les informations utiles au formulaire. Une offre clôturée pendant la saisie doit produire un message permettant au candidat de revenir à la liste. Une erreur réseau doit distinguer l’impossibilité de joindre le service d’un refus métier explicite.
+
+La disponibilité de l’interface ne garantit pas celle du moteur IA. Le dépôt peut être confirmé alors que l’analyse échoue ultérieurement. Le recruteur doit alors voir l’état du traitement et disposer d’une possibilité de relance autorisée. Les journaux techniques servent au diagnostic sans exposer inutilement le contenu des CV.
+
+La confidentialité implique une limitation des données envoyées aux services externes. Les documents d’entreprise possèdent une visibilité et sont associés à une entreprise. Les contrôles doivent être réalisés côté serveur, y compris lorsqu’une requête est envoyée directement sans passer par les écrans.
+
+\section{Accessibilité et ergonomie des parcours}
+Les formulaires regroupent les champs liés à une même tâche. Chaque champ doit disposer d’un libellé explicite et d’un état de focus perceptible. Les messages d’erreur doivent être associés aux contrôles concernés afin que leur compréhension ne dépende pas uniquement de la couleur.
+
+Les listes d’offres et de candidatures doivent rester lisibles sur un écran étroit. Les informations essentielles sont affichées en priorité, tandis que les détails peuvent être ouverts à la demande. Les actions importantes restent accessibles au clavier et disposent d’une zone d’interaction suffisante.
+
+Les composants partagés de l’interface comprennent des en-têtes de page, des états vides, des indicateurs de chargement et des notifications. Leur réutilisation réduit les différences de présentation entre les espaces. Les transitions courtes doivent respecter la préférence de réduction des mouvements du navigateur.
+
+\section{Scénarios alternatifs à considérer}
+Lorsque le PDF est invalide ou trop volumineux, le système doit rejeter le fichier et expliquer la contrainte. Si le document ne contient pas de texte exploitable, l’extraction peut échouer. Le service prévoit une option de reconnaissance optique, dont la disponibilité dépend de la configuration et des outils installés.
+
+Si le moteur d’analyse ne répond pas, la candidature déjà enregistrée reste consultable. Le traitement technique peut passer en échec et être relancé par un utilisateur autorisé. Une relance doit être distinguée d’un nouveau dépôt pour préserver l’historique métier.
+
+Une question documentaire sans passage pertinent ne doit pas conduire à une réponse présentée comme certaine. Le parcours prévoit une indication d’insuffisance des sources. Lorsque l’accès à un document change, les références d’une ancienne réponse sont contrôlées de nouveau lors de la consultation de l’historique.
+
+\section{Traçabilité des exigences}
+Une exigence fonctionnelle gagne à être associée à une opération vérifiable. La publication d’une offre peut être contrôlée depuis l’interface du recruteur puis depuis la recherche publique. Le test doit inclure l’état du brouillon et celui de l’offre publiée.
+
+Pour le suivi, l’exigence se traduit par une relation entre candidature, historique et notification. Une modification doit être visible dans les vues autorisées. Le test doit vérifier que la décision concerne bien le dossier sélectionné et que les autres candidats ne voient pas son contenu.
+
+Pour l’assistant, la traçabilité repose sur les références associées à la réponse. La recette doit vérifier la pertinence des passages, leur appartenance à l’entreprise sélectionnée et la visibilité du document. Une réponse fluide sans référence vérifiable ne suffit pas à démontrer la conformité.
+
+\section{Descriptions détaillées des cas d’utilisation}
+Les fiches suivantes précisent les conditions d’entrée, le déroulement nominal, les variantes et le résultat attendu. Elles décrivent les parcours de référence et servent de base à la préparation des tests.
+
+\subsection{Inscription et ouverture de session}
+Acteurs concernés --- Visiteur, candidat.
+
+Préconditions --- Le visiteur ne possède pas encore de compte et dispose d’une adresse électronique utilisable.
+
+1. Le visiteur ouvre le formulaire et renseigne son identité et ses identifiants.
+
+2. L’interface transmet les données au point d’entrée d’inscription.
+
+3. Le backend valide les informations, contrôle l’unicité de l’adresse et protège le mot de passe.
+
+4. Le candidat ouvre la page de connexion et transmet ses identifiants.
+
+5. Le serveur vérifie le compte et retourne un jeton si les identifiants sont valides.
+
+6. L’interface affiche les fonctionnalités correspondant au rôle obtenu.
+
+Variantes et exceptions --- Une adresse déjà utilisée ou un mot de passe invalide entraîne un refus explicite. Un compte désactivé ne doit pas pouvoir ouvrir une session.
+
+Postconditions --- Un compte valide existe et la session permet d’accéder aux fonctions autorisées.
+
+\subsection{Réinitialiser le mot de passe}
+Acteurs concernés --- Utilisateur du système.
+
+Préconditions --- Le compte existe et l’utilisateur dispose du mécanisme de réinitialisation prévu par l’application.
+
+1. L’utilisateur ouvre la page de mot de passe oublié.
+
+2. Il transmet son adresse au serveur.
+
+3. Il récupère le jeton de réinitialisation par le canal prévu dans l’environnement utilisé.
+
+4. Il saisit le jeton et un nouveau mot de passe.
+
+5. Le backend vérifie le jeton et met à jour le mot de passe.
+
+6. L’utilisateur se reconnecte avec les nouvelles informations.
+
+Variantes et exceptions --- Un jeton invalide ou expiré doit être rejeté. Après des tentatives répétées, la limitation des requêtes peut imposer une attente avant un nouvel essai.
+
+Postconditions --- Le nouveau mot de passe permet une connexion valide après expiration éventuelle de la limitation.
+
+\subsection{Créer et publier une offre}
+Acteurs concernés --- Recruteur, administrateur autorisé.
+
+Préconditions --- L’utilisateur est authentifié et une entreprise valide est associée à l’offre.
+
+1. Le recruteur ouvre le formulaire de création.
+
+2. Il renseigne le titre, la description, la localisation, le contrat et les critères d’expérience.
+
+3. Il sélectionne les compétences attendues pour le poste.
+
+4. Le backend enregistre l’offre à l’état brouillon et renvoie ses informations.
+
+5. Le recruteur demande la publication de l’offre.
+
+6. Le serveur vérifie l’association à une entreprise et le statut, puis renseigne la date de publication.
+
+Variantes et exceptions --- Une offre sans entreprise ne peut pas être publiée. Une offre déjà clôturée ne peut pas être publiée par cette opération. Une modification non autorisée est refusée.
+
+Postconditions --- L’offre publiée devient accessible dans la recherche publique.
+
+\subsection{Rechercher une opportunité}
+Acteurs concernés --- Visiteur, candidat.
+
+Préconditions --- Au moins une offre est publiée pour le scénario nominal.
+
+1. L’utilisateur ouvre la liste des opportunités.
+
+2. Il saisit un mot ou sélectionne un critère de localisation, de contrat, d’expérience ou de compétence.
+
+3. L’interface transmet les paramètres de recherche au backend.
+
+4. Le serveur interroge les offres publiées et renvoie une page de résultats.
+
+5. L’utilisateur ouvre le détail d’une offre et vérifie ses critères.
+
+Variantes et exceptions --- Une combinaison de filtres peut retourner une liste vide. L’utilisateur peut retirer un critère pour élargir sa recherche. Une offre clôturée entre la recherche et la consultation peut devenir indisponible.
+
+Postconditions --- L’utilisateur dispose d’une liste filtrée ou d’un message indiquant l’absence de résultat.
+
+\subsection{Déposer une candidature}
+Acteurs concernés --- Candidat.
+
+Préconditions --- Le candidat est connecté, l’offre est publiée et il n’a pas déjà postulé à cette offre.
+
+1. Le candidat consulte le détail de l’offre.
+
+2. Il sélectionne un CV PDF et ajoute éventuellement une lettre.
+
+3. Le serveur vérifie l’offre et recherche un dépôt existant pour ce candidat.
+
+4. Le fichier est enregistré et la candidature est persistée avec son statut initial.
+
+5. Une entrée d’historique et une notification sont créées.
+
+6. Après validation de la transaction, l’analyse est déclenchée en arrière-plan.
+
+7. Le candidat reçoit la confirmation du dépôt.
+
+Variantes et exceptions --- Un doublon produit un conflit. Une offre clôturée ou un fichier refusé empêche le dépôt. Une panne ultérieure du service IA ne supprime pas la candidature déjà enregistrée.
+
+Postconditions --- La candidature est consultable par le candidat et le recruteur autorisé.
+
+\subsection{Analyser un CV}
+Acteurs concernés --- Backend, service IA.
+
+Préconditions --- La candidature et le fichier sont disponibles après validation du dépôt.
+
+1. Le backend marque le traitement IA comme en cours.
+
+2. Il lit le PDF et calcule son empreinte SHA-256.
+
+3. Le service IA extrait le texte ou réutilise une extraction en cache.
+
+4. Les passages sont encodés et enregistrés dans la base vectorielle.
+
+5. Le moteur compare le CV aux compétences et aux missions de l’offre.
+
+6. Le backend conserve le score, les détails et l’explication.
+
+7. Le statut technique passe à terminé lorsque les opérations réussissent.
+
+Variantes et exceptions --- Un PDF inexploitable, une connexion indisponible ou une erreur du service IA provoque un état d’échec. Le recruteur autorisé peut demander une relance.
+
+Postconditions --- Les résultats sont disponibles pour le recruteur avec leur état de traitement.
+
+\subsection{Consulter et décider sur une candidature}
+Acteurs concernés --- Recruteur, administrateur.
+
+Préconditions --- Une candidature est accessible dans le périmètre de gestion de l’utilisateur.
+
+1. Le recruteur ouvre les candidatures de son offre.
+
+2. Il consulte le score et les détails disponibles.
+
+3. Il ouvre le CV pour vérifier les éléments cités.
+
+4. Il choisit un nouveau statut et renseigne le commentaire éventuel.
+
+5. Le backend contrôle les droits et enregistre le changement.
+
+6. Le candidat reçoit une notification et peut consulter son suivi.
+
+Variantes et exceptions --- Un statut identique au statut courant est refusé. Un utilisateur extérieur au périmètre ne peut pas modifier le dossier. Un score absent exige une vérification manuelle ou une relance.
+
+Postconditions --- Le statut courant et son historique reflètent la décision enregistrée.
+
+\subsection{Planifier un entretien}
+Acteurs concernés --- Recruteur, candidat.
+
+Préconditions --- Une candidature accessible existe et le recruteur possède les droits de gestion.
+
+1. Le recruteur ouvre le dossier concerné.
+
+2. Il choisit les informations de l’entretien dans le formulaire.
+
+3. Le serveur vérifie le périmètre d’accès et valide les données.
+
+4. L’entretien est enregistré et associé à la candidature.
+
+5. Le candidat consulte les entretiens depuis son espace.
+
+6. Le recruteur peut utiliser les opérations prévues pour modifier ou supprimer l’entretien.
+
+Variantes et exceptions --- Une date ou une donnée invalide doit être signalée. Un utilisateur non autorisé ne doit pas pouvoir modifier un entretien en connaissant son identifiant.
+
+Postconditions --- Les informations de l’entretien correspondent aux données enregistrées.
+
+\subsection{Importer un document d’entreprise}
+Acteurs concernés --- Administrateur, service documentaire.
+
+Préconditions --- Une entreprise existe et l’utilisateur possède les droits d’administration des documents.
+
+1. L’administrateur sélectionne l’entreprise et le fichier.
+
+2. Le backend contrôle le fichier et crée les métadonnées.
+
+3. Le service documentaire extrait les pages ou le texte selon le format.
+
+4. Les passages sont découpés, encodés puis enregistrés pour la version courante.
+
+5. L’état d’indexation est mis à jour après traitement.
+
+6. La visibilité choisie détermine les utilisateurs autorisés à retrouver les passages.
+
+Variantes et exceptions --- Un format invalide, une taille excessive ou un texte vide entraîne un échec. Une version devenue obsolète pendant le traitement doit être refusée.
+
+Postconditions --- Le document indexé peut être retrouvé dans le périmètre prévu.
+
+\subsection{Poser une question documentaire}
+Acteurs concernés --- Utilisateur connecté, backend, service IA.
+
+Préconditions --- Une entreprise est sélectionnée et des documents autorisés sont indexés.
+
+1. L’utilisateur ouvre une conversation et saisit une question.
+
+2. Le backend détermine le mode documentaire et le périmètre d’entreprise.
+
+3. La question est encodée pour rechercher des passages proches.
+
+4. Les résultats sont filtrés selon les droits et la pertinence.
+
+5. Le générateur reçoit les passages autorisés avec leurs références.
+
+6. La réponse et les références sont affichées et conservées dans l’historique.
+
+Variantes et exceptions --- Sans passage suffisant, le système signale le manque d’information. Si le service de génération échoue, l’utilisateur reçoit un message d’indisponibilité. Une source devenue inaccessible doit être contrôlée à nouveau lors de la lecture de l’historique.
+
+Postconditions --- La réponse est rattachée à la conversation et les sources disponibles sont consultables selon les droits.
+
+\subsection{Interroger les offres dans le chat}
+Acteurs concernés --- Utilisateur connecté.
+
+Préconditions --- Des offres publiées existent dans le périmètre choisi.
+
+1. L’utilisateur sélectionne le mode offres ou pose une question reconnue comme telle.
+
+2. Le backend construit une recherche sur les offres publiées.
+
+3. Les données structurées sont limitées au périmètre de la conversation.
+
+4. Le service de génération reçoit les informations disponibles.
+
+5. La réponse présente les éléments utiles et leurs références.
+
+6. L’utilisateur ouvre une offre pour vérifier son contenu complet.
+
+Variantes et exceptions --- Une offre clôturée ne doit plus être présentée comme publiée. Une réponse générée à partir d’informations limitées peut nécessiter une consultation du détail de l’offre.
+
+Postconditions --- Les références renvoient aux offres accessibles au moment de la consultation.
+
+\section{Conclusion}
+Nous avons défini les acteurs et les fonctionnalités principales de TalentLens, ainsi que les contraintes de sécurité, d’ergonomie et de traitement. Ces besoins servent de base à la modélisation du système présentée dans le chapitre suivant.
+
+\chapter{Conception du système}
+\section{Introduction}
+La conception traduit les besoins en interactions entre composants et en structures de données. Nous utilisons UML pour décrire les échanges, le cycle de vie d’une candidature et les relations entre les objets métier. Les vues proposées représentent les parcours principaux de la plateforme.
+
+La notation UML permet de représenter plusieurs perspectives d’un même système. Les séquences rendent visibles les messages échangés au cours du temps, tandis que le modèle de classes décrit les associations entre objets [1]. Les opérations indiquées dans le modèle métier expriment les responsabilités des objets.
+
+\section{Modélisation dynamique}
+\subsection{Diagrammes de séquences}
+Le diagramme de séquence présente les échanges dans leur ordre temporel. Les participants correspondent aux interfaces, contrôleurs, services et ressources qui interviennent dans le scénario. Les blocs alternatifs indiquent les résultats possibles d’une opération.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{sequence-authentification.png}
+\caption{Diagramme de séquence d’authentification}
+\label{fig-2}
+\end{figure}
+Le parcours commence par la saisie des identifiants dans l’interface React. Le backend vérifie le compte et le mot de passe, puis renvoie un jeton JWT lorsque la connexion est autorisée. Les branches alternatives présentent les principaux refus possibles.
+
+Lors de l’authentification, l’interface transmet les identifiants au backend. Le service vérifie le compte et le mot de passe avant de produire un jeton utilisable pour les requêtes suivantes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{creationmodificationoffre.png}
+\caption{Diagramme de séquence de création et publication d’une offre}
+\label{fig-3}
+\end{figure}
+Le recruteur transmet les données de l’offre au backend, qui résout les compétences et enregistre un brouillon. Une modification peut précéder la publication, laquelle dépend notamment de l’association à une entreprise.
+
+La création d’une offre commence par la saisie des informations. Le service enregistre le brouillon puis traite la demande de publication lorsque le recruteur la confirme.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{depotcandidature_analyserag.png}
+\caption{Diagramme de séquence de dépôt et analyse d’une candidature}
+\label{fig-4}
+\end{figure}
+Le dépôt vérifie l’offre et l’absence de doublon avant de stocker le CV et de créer la candidature. Après validation de la transaction, le service IA indexe le document et calcule le score. Le résultat est ensuite conservé par le backend.
+
+Le dépôt vérifie l’offre et l’absence de candidature existante. Une fois la transaction validée, l’analyse peut être exécutée de manière asynchrone. Le candidat reçoit la confirmation du dépôt sans attendre le calcul du score.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{statutcandidature.png}
+\caption{Diagramme de séquence de modification du statut}
+\label{fig-5}
+\end{figure}
+Le recruteur demande un changement de statut depuis l’interface. Le service contrôle les droits, met à jour le dossier et son historique, puis crée une notification pour le candidat lorsque l’opération aboutit.
+
+Lors d’une décision, le backend vérifie les droits du recruteur, enregistre le statut et son historique puis crée une notification destinée au candidat.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{sequence-assistant.png}
+\caption{Diagramme de séquence de l’assistant IA}
+\label{fig-6}
+\end{figure}
+Le service de conversation identifie le mode de la question et prépare le contexte autorisé. Selon le mode, il recherche des passages documentaires ou consulte les offres publiées avant de solliciter la génération. Les références disponibles accompagnent la réponse.
+
+L’assistant reçoit la question et le mode choisi. Pour une question documentaire, la recherche sélectionne des passages pertinents parmi les sources autorisées. Le contexte est transmis au service de génération lorsque celui-ci est configuré. Les références disponibles sont renvoyées avec la réponse.
+
+Cette démarche s’inscrit dans le principe de génération augmentée par la recherche, ou RAG. Elle associe une récupération d’informations à un modèle de génération [2]. Dans TalentLens, les passages sont sélectionnés dans le périmètre autorisé. Une absence de source pertinente doit être signalée à l’utilisateur.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{indexation-documentaire.png}
+\caption{Diagramme de séquence d’indexation documentaire}
+\label{fig-7}
+\end{figure}
+L’administrateur importe un document que le backend stocke avec ses métadonnées. Le service IA extrait le texte, le découpe et produit des vecteurs. Le statut d’indexation indique si les passages ont pu être enregistrés.
+
+L’importation d’un document comprend la validation du fichier, le stockage de ses métadonnées et l’indexation. Le service extrait le texte, le découpe en passages et enregistre leurs représentations vectorielles.
+
+\subsection{Diagramme de collaboration}
+Le diagramme de collaboration met en évidence les liens entre les participants du dépôt. La numérotation des messages précise l’ordre des échanges entre l’interface, le contrôleur, le service métier et les ressources de stockage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{collaboration-candidature.png}
+\caption{Diagramme de collaboration du dépôt de candidature}
+\label{fig-8}
+\end{figure}
+Ce diagramme de collaboration montre les objets qui interviennent pendant le dépôt et l’analyse d’une candidature. Les numéros indiquent l’ordre des messages entre l’interface, le contrôleur, le service métier, le stockage et le service IA. L’analyse est déclenchée après validation du dépôt.
+
+\subsection{Diagramme d’états-transitions}
+Une candidature possède un statut métier et un statut distinct pour le traitement IA. Le diagramme représente un parcours possible, depuis le dépôt jusqu’à une décision. Les transitions illustrent le processus envisagé et ne constituent pas toutes des contraintes strictement imposées par l’API.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{etat-candidature.png}
+\caption{Diagramme d’états-transitions d’une candidature}
+\label{fig-9}
+\end{figure}
+Le cycle de vie représenté illustre un parcours possible. Le statut métier et l’état technique IA sont distincts. L’API refuse une mise à jour vers le statut déjà présent, mais ne contrôle pas toutes les transitions dessinées. La planification d’un entretien ne change pas automatiquement le statut de la candidature.
+
+\subsection{Diagramme d’activité}
+Les couloirs du diagramme répartissent les activités entre le candidat, le backend, le service IA et le recruteur. Les décisions de validation permettent de distinguer un dépôt accepté d’un dossier nécessitant une correction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{activite-candidature.png}
+\caption{Diagramme d’activité du processus de candidature}
+\label{fig-10}
+\end{figure}
+Les couloirs répartissent les actions entre le candidat, le backend, le service IA et le recruteur. Les décisions distinguent un dépôt valide d’un refus et une analyse réussie d’un échec. Le parcours se termine par la consultation du suivi.
+
+\section{Modélisation statique}
+\subsection{Diagramme de classes}
+La figure présente une vue conceptuelle partielle des classes métier, organisée en trois ensembles pour faciliter la lecture. Les noms correspondent aux entités Java, à l’exception des passages documentaires stockés dans une table SQL et manipulés par Python. Les classes comprennent notamment User, JobOffer, Application, CandidateProfile, Company et CompanyDocument. Les opérations de connexion, de publication et de modification du statut sont réalisées par les services AuthService, JobService et ApplicationService. Les associations de la figure sont présentées sous forme de traits avec leurs multiplicités.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{classes.png}
+\caption{Diagramme de classes de TalentLens}
+\label{fig-11}
+\end{figure}
+Le modèle de classes regroupe les utilisateurs et leurs profils, les objets de recrutement ainsi que les documents et conversations. Les associations et cardinalités indiquent comment ces objets sont liés. Les noms français décrivent le modèle métier présenté dans le rapport.
+
+\subsection{Modèle relationnel}
+Le passage au modèle relationnel transforme les entités persistées en tables. Une clé primaire identifie chaque ligne. Les clés étrangères représentent les associations. La relation entre offres et compétences utilise une table d’association, tandis que les éléments du profil sont rattachés au profil candidat.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{modele-relationnel.png}
+\caption{Modèle relationnel de la base de données}
+\label{fig-12}
+\end{figure}
+Ce modèle présente les tables principales de PostgreSQL et leurs relations. Les clés primaires identifient les lignes, tandis que les clés étrangères relient notamment les offres, candidatures, profils et documents. Les tables vectorielles conservent les passages utilisés par le RAG.
+
+Les segments de CV utilisés par l’analyse sont stockés dans des tables dédiées au service IA. La référence logique à une candidature ne correspond pas à une clé étrangère dans le schéma d’initialisation de ces segments.
+
+\subsection{Dictionnaire de données}
+Le dictionnaire décrit les principaux champs persistés. Les types et contraintes proviennent des migrations SQL et du script d’initialisation du stockage vectoriel. Les champs facultatifs peuvent contenir une valeur nulle.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- users}\label{tab-5}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+full\_\allowbreak{}name & VARCHAR(255) & Oui & --- & --- \\
+email & VARCHAR(255) & Oui & --- & --- \\
+password\_\allowbreak{}hash & VARCHAR(255) & Oui & --- & --- \\
+role & VARCHAR(255) & Oui & --- & --- \\
+enabled & BOOLEAN & Oui & TRUE & --- \\
+reset\_\allowbreak{}token & VARCHAR(255) & Non & --- & --- \\
+reset\_\allowbreak{}token\_\allowbreak{}expiry & TIMESTAMPTZ & Non & --- & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+company\_\allowbreak{}id & BIGINT & Non & --- & FK \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- job\_\allowbreak{}offers}\label{tab-6}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+title & VARCHAR(200) & Oui & --- & --- \\
+description & TEXT & Oui & --- & --- \\
+min\_\allowbreak{}experience\_\allowbreak{}years & DOUBLE PRECISION & Oui & 0 & --- \\
+location & VARCHAR(255) & Non & --- & --- \\
+contract\_\allowbreak{}type & VARCHAR(255) & Non & --- & --- \\
+status & VARCHAR(255) & Oui & --- & --- \\
+recruiter\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+published\_\allowbreak{}at & TIMESTAMPTZ & Non & --- & --- \\
+closed\_\allowbreak{}at & TIMESTAMPTZ & Non & --- & --- \\
+company\_\allowbreak{}id & BIGINT & Non & --- & FK \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- applications}\label{tab-7}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+job\_\allowbreak{}offer\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+candidate\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+resume\_\allowbreak{}path & VARCHAR(255) & Oui & --- & --- \\
+resume\_\allowbreak{}original\_\allowbreak{}name & VARCHAR(255) & Oui & --- & --- \\
+cover\_\allowbreak{}letter & TEXT & Non & --- & --- \\
+status & VARCHAR(255) & Oui & --- & --- \\
+ai\_\allowbreak{}status & VARCHAR(255) & Oui & --- & --- \\
+match\_\allowbreak{}score & DOUBLE PRECISION & Non & --- & --- \\
+match\_\allowbreak{}explanation & TEXT & Non & --- & --- \\
+match\_\allowbreak{}details & TEXT & Non & --- & --- \\
+applied\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+updated\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+decided\_\allowbreak{}at & TIMESTAMPTZ & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- status\_\allowbreak{}history}\label{tab-8}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+application\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+status & VARCHAR(255) & Oui & --- & --- \\
+note & VARCHAR(500) & Non & --- & --- \\
+changed\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- notifications}\label{tab-9}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+user\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+message & VARCHAR(500) & Oui & --- & --- \\
+application\_\allowbreak{}id & BIGINT & Non & --- & FK \\
+seen & BOOLEAN & Oui & FALSE & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- interviews}\label{tab-10}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+application\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+scheduled\_\allowbreak{}at & TIMESTAMPTZ & Oui & --- & --- \\
+type & VARCHAR(32) & Oui & --- & --- \\
+location\_\allowbreak{}or\_\allowbreak{}link & VARCHAR(500) & Oui & --- & --- \\
+cancelled & BOOLEAN & Oui & FALSE & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- candidate\_\allowbreak{}profiles}\label{tab-11}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+user\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+resume\_\allowbreak{}sha256 & VARCHAR(64) & Non & --- & --- \\
+extracted\_\allowbreak{}at & TIMESTAMPTZ & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- professional\_\allowbreak{}experiences}\label{tab-12}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+profile\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+position & VARCHAR(200) & Oui & --- & --- \\
+company & VARCHAR(200) & Non & --- & --- \\
+description & TEXT & Non & --- & --- \\
+start\_\allowbreak{}date & DATE & Non & --- & --- \\
+end\_\allowbreak{}date & DATE & Non & --- & --- \\
+current & BOOLEAN & Oui & FALSE & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- diplomas}\label{tab-13}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+profile\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+title & VARCHAR(240) & Oui & --- & --- \\
+institution & VARCHAR(240) & Non & --- & --- \\
+field & VARCHAR(160) & Non & --- & --- \\
+level & VARCHAR(120) & Non & --- & --- \\
+graduation\_\allowbreak{}year & INTEGER & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- professional\_\allowbreak{}trainings}\label{tab-14}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+profile\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+title & VARCHAR(240) & Oui & --- & --- \\
+provider & VARCHAR(240) & Non & --- & --- \\
+description & TEXT & Non & --- & --- \\
+start\_\allowbreak{}date & DATE & Non & --- & --- \\
+end\_\allowbreak{}date & DATE & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- competencies}\label{tab-15}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+name & VARCHAR(200) & Oui & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- candidate\_\allowbreak{}profile\_\allowbreak{}competencies}\label{tab-16}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+profile\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+competency\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+level & VARCHAR(80) & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- job\_\allowbreak{}offer\_\allowbreak{}competencies}\label{tab-17}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+job\_\allowbreak{}offer\_\allowbreak{}id & BIGINT & Oui & --- & PK, FK \\
+competency\_\allowbreak{}id & BIGINT & Oui & --- & PK, FK \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- companies}\label{tab-18}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+name & VARCHAR(200) & Oui & --- & --- \\
+description & TEXT & Non & --- & --- \\
+sector & VARCHAR(200) & Non & --- & --- \\
+address & VARCHAR(300) & Non & --- & --- \\
+city & VARCHAR(120) & Non & --- & --- \\
+country & VARCHAR(120) & Non & --- & --- \\
+website & VARCHAR(500) & Non & --- & --- \\
+logo & TEXT & Non & --- & --- \\
+contact\_\allowbreak{}email & VARCHAR(254) & Non & --- & --- \\
+phone & VARCHAR(60) & Non & --- & --- \\
+archived & BOOLEAN & Oui & false & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- company\_\allowbreak{}documents}\label{tab-19}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+company\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+name & VARCHAR(255) & Oui & --- & --- \\
+file\_\allowbreak{}type & VARCHAR(10) & Oui & --- & --- \\
+file\_\allowbreak{}path & VARCHAR(255) & Oui & --- & --- \\
+size\_\allowbreak{}bytes & BIGINT & Oui & --- & --- \\
+sha256 & VARCHAR(64) & Oui & --- & --- \\
+status & VARCHAR(20) & Oui & --- & --- \\
+public\_\allowbreak{}access & BOOLEAN & Oui & false & --- \\
+version & INTEGER & Oui & 1 & --- \\
+imported\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+updated\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+error\_\allowbreak{}message & VARCHAR(500) & Non & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- company\_\allowbreak{}document\_\allowbreak{}chunks}\label{tab-20}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+document\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+company\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+document\_\allowbreak{}name & VARCHAR(255) & Oui & --- & --- \\
+page & INTEGER & Non & --- & --- \\
+chunk\_\allowbreak{}index & INTEGER & Oui & --- & --- \\
+content & TEXT & Oui & --- & --- \\
+embedding & VECTOR(384) & Oui & --- & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- chat\_\allowbreak{}conversations}\label{tab-21}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+user\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+title & VARCHAR(200) & Oui & --- & --- \\
+company\_\allowbreak{}id & BIGINT & Non & --- & FK \\
+offer\_\allowbreak{}id & BIGINT & Non & --- & FK \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+updated\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- chat\_\allowbreak{}messages}\label{tab-22}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+conversation\_\allowbreak{}id & BIGINT & Oui & --- & FK \\
+content & TEXT & Oui & --- & --- \\
+message\_\allowbreak{}type & VARCHAR(20) & Oui & --- & --- \\
+mode & VARCHAR(20) & Oui & --- & --- \\
+sources & TEXT & Oui & '[]' & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- resume\_\allowbreak{}chunk}\label{tab-23}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+id & BIGSERIAL & Oui & --- & PK \\
+resume\_\allowbreak{}id & BIGINT & Oui & --- & --- \\
+resume\_\allowbreak{}hash & VARCHAR(64) & Non & --- & --- \\
+chunk\_\allowbreak{}index & INT & Oui & --- & --- \\
+content & TEXT & Oui & --- & --- \\
+embedding & VECTOR(384) & Oui & --- & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.22\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Dictionnaire de données --- resume\_\allowbreak{}document}\label{tab-24}\\
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Colonne} & \textbf{Type / taille} & \textbf{Obligatoire} & \textbf{Défaut} & \textbf{Clé} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+resume\_\allowbreak{}hash & VARCHAR(64) & Oui & --- & PK \\
+extraction & JSONB & Oui & --- & --- \\
+created\_\allowbreak{}at & TIMESTAMPTZ & Oui & now() & --- \\
+\end{longtable}
+\endgroup
+Les rôles sont ADMIN, RECRUITER et CANDIDATE. Les offres utilisent DRAFT, PUBLISHED et CLOSED. Les candidatures utilisent PENDING, IN\_\allowbreak{}ANALYSIS, SHORTLISTED, HR\_\allowbreak{}INTERVIEW, TECH\_\allowbreak{}INTERVIEW, ACCEPTED et REJECTED. Le statut IA prend les valeurs NOT\_\allowbreak{}ANALYZED, PROCESSING, DONE et FAILED. Le dépôt est initialisé à PENDING et le début de l’analyse peut le faire passer à IN\_\allowbreak{}ANALYSIS. Les autres transitions sont choisies par un utilisateur autorisé. La planification d’un entretien ne change pas automatiquement le statut.
+
+\section{Architecture de l’application}
+\subsection{Architecture logicielle}
+L’architecture sépare l’interface React, le backend Spring Boot et le service IA FastAPI. Le backend expose les opérations métier et contrôle les accès. PostgreSQL conserve les données relationnelles et pgvector prend en charge les vecteurs utilisés pour la recherche.
+
+Le navigateur envoie des requêtes HTTP à l’API métier. Le backend communique avec le service IA pour indexer les documents et demander une analyse. Les traitements déclenchés après l’enregistrement peuvent être exécutés de manière asynchrone. Cette séparation permet de confirmer le dépôt avant la fin de l’analyse.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{composants.png}
+\caption{Diagramme de composants de TalentLens}
+\label{fig-13}
+\end{figure}
+Le diagramme répartit les composants entre le frontend React, le backend Spring Boot et le service IA FastAPI. Les liens illustrent les échanges avec PostgreSQL, le stockage des fichiers et le service de génération externe.
+
+\subsection{Architecture matérielle}
+Dans l’environnement de démonstration, Docker Compose orchestre les conteneurs. Le navigateur accède au frontend et communique avec l’API backend. Les services échangent sur le réseau interne de Docker. Les volumes conservent les données de la base, les CV et les documents lors de la recréation des conteneurs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{deploiement.png}
+\caption{Diagramme de déploiement de TalentLens}
+\label{fig-14}
+\end{figure}
+La vue de déploiement situe le navigateur, les conteneurs Docker et les volumes persistants. Elle indique les ports et les communications entre services, ainsi que l’accès HTTPS au fournisseur de génération.
+
+\section{Responsabilités des couches applicatives}
+Les contrôleurs REST reçoivent les requêtes HTTP et délèguent les traitements aux services. Les services concentrent les règles métier, comme la vérification de propriété d’une offre ou la prévention des doubles candidatures. Les dépôts assurent l’accès aux entités persistées et aux requêtes spécifiques.
+
+Les objets de transfert permettent de présenter une vue adaptée au destinataire. La liste du candidat n’a pas besoin de toutes les informations d’analyse destinées au recruteur. Cette séparation réduit le risque d’exposition accidentelle et limite le couplage entre les tables et les composants de l’interface.
+
+Le service Python prend en charge les traitements documentaires et vectoriels. Il échange des structures validées avec le backend. Cette frontière permet de modifier un modèle d’encodage ou une méthode d’extraction sans déplacer les règles de gestion des offres vers le service IA.
+
+\section{Modèle relationnel et intégrité}
+Les utilisateurs possèdent un rôle et peuvent être rattachés à une entreprise. Une offre est liée au recruteur et à l’entreprise. Une candidature relie un candidat à une offre. Cette structure permet de retrouver les dossiers d’une offre et les candidatures d’un utilisateur sans dupliquer les informations du compte.
+
+Les compétences sont représentées dans la table competencies. Les offres y sont associées par job\_offer\_competencies et les profils par candidate\_profile\_competencies. Dans le modèle Java, CandidateCompetency porte notamment le niveau de compétence. La relation entre une offre et ses compétences est une association plusieurs-à-plusieurs.
+
+Les clés étrangères contribuent à l’intégrité des relations. La base impose notamment l’unicité du couple job\_offer\_id et candidate\_id dans applications, de user\_id dans candidate\_profiles, du couple profile\_id et competency\_id dans candidate\_profile\_competencies et du couple company\_id et sha256 dans company\_documents. Les tables de passages de CV sont initialisées par db/init.sql.
+
+\section{Index vectoriel et représentation des textes}
+Le modèle d’encodage par défaut est paraphrase-multilingual-MiniLM-L12-v2. Il transforme un texte en un vecteur de 384 composantes. Les vecteurs sont normalisés lors de leur production. Cette représentation permet de comparer des formulations dans plusieurs langues avec une même procédure de recherche.
+
+La recherche utilise l’opérateur de distance cosinus de pgvector. La similarité est calculée comme un moins la distance cosinus. Le tri par distance croissante place les passages les plus proches en premier. Le nombre de résultats demandé dépend de l’usage, notamment la comparaison de compétences ou la recherche documentaire.
+
+La dimension du vecteur fait partie du schéma. Changer de modèle exige de vérifier la compatibilité des dimensions et de réindexer les textes lorsque l’espace de représentation change. Des vecteurs issus de modèles différents ne doivent pas être comparés comme s’ils partageaient le même référentiel.
+
+\section{Extraction et découpage des CV}
+Le service vérifie la signature PDF et applique une limite de cinq mébioctets à l’indexation. Le texte est extrait page par page avec pypdf. Une option OCR existe avec OCR\_ENABLED et nécessite ocrmypdf, absent des dépendances installées explicitement dans l’image Docker. Sans texte exploitable, l’indexation échoue.
+
+Le module d’extraction reconnaît des compétences à l’aide d’un vocabulaire, d’alias et de sections repérées dans le texte. Il recherche aussi des contacts, expériences, diplômes et formations par des règles et expressions régulières. Les dates utilisées pour estimer l’expérience peuvent provenir d’autres sections du CV. Cette estimation doit être vérifiée. Les mises en page complexes peuvent perturber l’ordre du texte extrait.
+
+Le texte est découpé en passages encodés puis stockés dans PostgreSQL. Le hash SHA-256 du fichier permet de réutiliser une extraction en cache. Lorsqu’un nouveau CV fournit des données structurées et une empreinte différente, le service peut remplacer les données professionnelles du profil existant. Les données du profil doivent donc être vérifiées après extraction.
+
+\section{Calcul du score de compatibilité}
+Le moteur combine trois composantes, les compétences, la similarité avec les missions et l’expérience. Les poids par défaut sont respectivement 0,50, 0,35 et 0,15. Lorsque les trois composantes sont disponibles, le score sur cent correspond à cent fois leur somme pondérée. Les paramètres sont configurables.
+
+Pour une compétence requise, une mention explicite produit une confiance de 1. En son absence, le moteur recherche trois passages proches. La sélection combine similarité calibrée et recouvrement lexical. La confiance retenue provient de la similarité vectorielle calibrée entre 0,20 et 0,60 par défaut. Le seuil de classement d’une compétence comme reconnue est 0,55. Une confiance inférieure au seuil peut encore contribuer au score.
+
+Pour les missions, le moteur sélectionne jusqu’à huit phrases suffisamment longues de la description, ou le titre en l’absence de phrase retenue. La sélection des passages combine 65\,\% de similarité vectorielle calibrée et 35\,\% de recouvrement lexical. Le score sémantique est la moyenne des valeurs retenues.
+
+L’expérience est estimée à partir des durées et des périodes détectées dans le texte. Certaines périodes qui se chevauchent sont fusionnées. L’expérience est comparée à la durée minimale demandée. Le rapport est plafonné à un. Si la durée ne peut être déterminée, cette composante est retirée du calcul et les poids restants sont renormalisés. Si aucune durée minimale n’est demandée, la composante vaut un. Le recruteur doit vérifier les périodes qui se chevauchent.
+
+\section{Exemple chiffré de calcul}
+Considérons un exemple pédagogique avec un score de compétences de 0,80, une similarité de 0,60 et une expérience de 0,50. La somme pondérée vaut 0,50 \ensuremath{\times} 0,80 + 0,35 \ensuremath{\times} 0,60 + 0,15 \ensuremath{\times} 0,50, soit 0,685. Le score affiché serait donc 68,5 sur 100 selon les poids par défaut.
+
+Si l’expérience est inconnue, les poids actifs valent 0,50 et 0,35. La somme pondérée des deux composantes vaut 0,61. La division par 0,85 donne environ 0,718, soit 71,8 sur 100. Cette variation résulte de la renormalisation et ne constitue pas une preuve d’expérience supplémentaire.
+
+Ces nombres illustrent la formule et ne proviennent pas d’une campagne de mesure. Pour interpréter deux scores, le recruteur doit examiner les composantes, les passages justificatifs et les données manquantes. Deux scores proches peuvent résulter de profils très différents.
+
+\section{RAG documentaire de l’assistant}
+L’assistant distingue les modes DOCUMENTS, OFFRES et GENERAL. Le mode AUTO choisit un mode à partir de règles appliquées à la question. Le mode documentaire nécessite une entreprise sélectionnée. Le mode offres transmet des données structurées sur les annonces publiées du périmètre choisi. Le backend peut sélectionner jusqu’à 100 offres, alors que le générateur accepte au plus 10 éléments de contexte. Une requête dépassant cette limite peut échouer.
+
+Pour un document PDF, les pages sont extraites séparément afin de conserver leur numéro. Les formats DOCX, texte et Markdown sont également pris en charge par le service documentaire. Le découpage documentaire vise des passages de 1 000 caractères avec un chevauchement de 150 caractères. Le regroupement des lignes peut produire des longueurs variables. Le chevauchement aide à conserver un contexte lorsque la réponse se trouve près d’une frontière.
+
+La recherche encode la question et sélectionne jusqu’à six passages selon leur distance. Le service applique un seuil de similarité configurable, dont la valeur par défaut est 0,35. Les filtres portent sur l’entreprise, l’état d’indexation et la visibilité. Le backend vérifie également les sources avant de constituer le contexte transmis au générateur.
+
+Le calcul du score des CV est effectué dans rag.py. Son explication utilise un gabarit par défaut ou, selon la configuration, Anthropic ou Ollama. Gemini est utilisé par le service de génération conversationnelle lorsque la clé et le modèle sont configurés. Les citations demandées au générateur doivent être vérifiées dans les sources.
+
+\section{Protection des sources et historique conversationnel}
+Un document d’entreprise est associé à un identifiant, une version et un état. L’indexation vérifie que la version traitée est toujours courante. Cette vérification limite le risque qu’un traitement ancien remplace les passages d’un document modifié pendant l’opération.
+
+Lors de la recherche, les passages sont filtrés par entreprise et par visibilité. Un candidat ne doit recevoir que les documents publics autorisés. Un recruteur est limité à son entreprise. Le backend contrôle à nouveau les références avant de les utiliser et avant de restituer une ancienne réponse.
+
+Une conversation appartient à un utilisateur. L’historique peut aider à interpréter une question courte contenant un pronom. Les questions antérieures pertinentes sont limitées en nombre et en longueur. Le code évite de réutiliser les anciennes réponses privées comme contexte de génération, ce qui réduit le risque de réintroduire une source devenue inaccessible.
+
+\section{Architecture de déploiement et échanges}
+Docker Compose définit les services de base de données, d’interface, de backend et d’IA. Le navigateur accède au frontend par le port publié et appelle l’API du backend. Sur le réseau interne, les services utilisent les noms de services définis par Compose pour communiquer.
+
+Les ports hôtes sont 5173 pour le frontend, 8080 pour le backend, 8001 pour le service IA et 5433 pour PostgreSQL. Dans le réseau Docker, PostgreSQL écoute sur 5432 et le backend utilise db:5432. Un client local tel que pgAdmin utilise 127.0.0.1:5433.
+
+Les volumes conservent les données lors de la recréation des conteneurs. La modification d’une variable de mot de passe dans Compose ne modifie pas automatiquement le rôle d’une base PostgreSQL déjà initialisée. Une procédure de mise à jour doit synchroniser les identifiants sans supprimer les données existantes.
+
+\section{Transactions et cohérence des événements}
+Le dépôt d’une candidature est une opération transactionnelle. Le service crée la candidature, son historique et une notification, puis publie un événement. Le traitement d’analyse écoute cet événement après la validation de la transaction. Le déclenchement différé évite de rechercher une candidature encore invisible pour une autre transaction.
+
+Cette organisation laisse subsister une frontière entre la base et le système de fichiers. Le stockage d’un fichier peut réussir avant qu’une opération de base échoue. Une stratégie de nettoyage des fichiers orphelins et de rapprochement périodique des références serait utile pour un déploiement durable.
+
+Le service documentaire vérifie la version du fichier lors de l’indexation. Les documents en attente ou en cours peuvent être repris au démarrage du backend. Pour les candidatures, l’analyse est déclenchée après validation du dépôt. Une reprise automatique des analyses de CV interrompues n’est pas prévue par ce mécanisme. Le recruteur autorisé peut demander une nouvelle analyse.
+
+\section{Sécurité des jetons et limites de la démonstration}
+Le jeton de session contient notamment le sujet correspondant à l’adresse électronique, le rôle et des dates d’émission et d’expiration. Le service signe le jeton avec une clé configurée. Le filtre de sécurité vérifie la signature avant que les requêtes protégées atteignent les services métier.
+
+Les mots de passe sont hachés avec BCrypt. Le serveur crée un jeton de réinitialisation valable une heure et le supprime après utilisation. En démonstration, ce jeton est affiché dans les journaux. Le service IA contrôle le jeton interne pour les routes documentaires et de génération. Les routes d’indexation des CV et de calcul de score ne disposent pas de ce contrôle dans la version étudiée.
+
+Cette procédure de démonstration doit évoluer avant une mise en production. L’envoi du lien par un canal sécurisé, la protection des journaux et la gestion de la révocation des sessions sont des sujets à traiter. La clé de signature et les jetons internes doivent être remplacés par des secrets propres à l’environnement.
+
+\section{Limitation des tentatives et fonctionnement distribué}
+Le service d’authentification conserve un compteur d’échecs par adresse normalisée dans une structure concurrente en mémoire. Le seuil configuré dans le code est de cinq échecs, avec une fenêtre de cinq minutes. Après un échec, l’échéance est recalculée. Une connexion réussie efface le compteur associé.
+
+Le compteur appartient au processus backend. Un redémarrage le réinitialise et plusieurs instances ne partageraient pas automatiquement leurs compteurs. Pour un déploiement réparti, un stockage partagé et une politique adaptée aux risques seraient nécessaires. Il faut également prévoir le comportement en cas de nombreuses adresses distinctes.
+
+Lors de la recette, une réinitialisation réussie du mot de passe peut être suivie d’un refus temporaire si le compte a accumulé des échecs de connexion. Le diagnostic doit distinguer la réponse de réinitialisation de la réponse HTTP de la connexion suivante.
+
+\section{Exemple de recherche vectorielle}
+Une requête de compétence comme « analyse des campagnes publicitaires » est encodée dans le même espace que les passages du CV. La distance cosinus permet de comparer l’orientation des vecteurs. La distance ne mesure pas directement le niveau de maîtrise du candidat.
+
+Avec les bornes de calibration par défaut, une similarité brute de 0,44 devient 0,60 après calcul de (0,44 \ensuremath{-} 0,20) / (0,60 \ensuremath{-} 0,20). Le résultat dépasse le seuil de 0,55 utilisé pour une correspondance sémantique de compétence. Cette illustration suppose que le passage sélectionné est pertinent.
+
+Une similarité de 0,18 devient zéro après bornage. Une valeur supérieure à 0,60 est ramenée à un. Le bornage empêche une contribution négative ou supérieure à un. Les seuils doivent être ajustés à partir d’exemples annotés et de mesures de validation.
+
+\section{Analyse des erreurs de classement}
+Un faux négatif apparaît lorsqu’une compétence réellement présente n’est pas reconnue. Les causes possibles incluent une extraction PDF incomplète, une abréviation absente des alias ou une formulation trop éloignée du libellé demandé. La première étape consiste à inspecter le texte extrait.
+
+Un faux positif apparaît lorsqu’un passage proche est interprété comme une compétence alors qu’il décrit seulement un intérêt ou une tâche effectuée par une autre personne. Une similarité élevée ne permet pas de distinguer systématiquement ces situations. La preuve doit être relue dans le contexte du CV.
+
+La comparaison entre domaines doit inclure des profils clairement pertinents, des profils partiellement pertinents et des profils hors sujet. Les critères de pertinence doivent être définis avant l’évaluation. L’analyse des erreurs peut ensuite guider l’évolution des seuils, des alias et des règles de découpage.
+
+\section{Conclusion}
+Les diagrammes ont permis de relier les scénarios utilisateurs aux services et aux données. La séparation des responsabilités prépare la réalisation des interfaces et l’intégration du traitement intelligent décrites au chapitre suivant.
+
+\chapter{Réalisation du système}
+\section{Introduction}
+Ce chapitre présente l’environnement utilisé et les principales interfaces de TalentLens. Nous décrivons également le fonctionnement du service d’analyse et de l’assistant afin de relier les écrans aux traitements réalisés par les services.
+
+\section{Environnement de développement}
+\subsection{Environnement matériel}
+Le développement et la démonstration sont réalisés sur un poste Windows capable d’exécuter Docker Desktop avec WSL 2. Les services utilisent les ressources du poste hôte. Les modèles d’encodage et les images de conteneurs nécessitent une capacité de stockage suffisante. Les caractéristiques exactes du processeur et de la mémoire sont à compléter avec celles du poste utilisé.
+
+\subsection{Environnement logiciel}
+React et TypeScript structurent l’interface en composants réutilisables. Vite assure la compilation du frontend. Une feuille de styles partagée harmonise les formulaires, les cartes et la navigation. Les interfaces s’adaptent à la largeur de l’écran et respectent les préférences de réduction des animations [3].
+
+Spring Boot porte les contrôleurs et services métier. Les contrôleurs reçoivent les requêtes, les services appliquent les règles et les repositories assurent la persistance. La communication avec le frontend repose sur une API REST et une authentification par jeton [4].
+
+PostgreSQL stocke les utilisateurs, les offres, les candidatures et les documents. L’extension pgvector permet de conserver les représentations numériques des passages et de rechercher des voisins selon leur similarité [5]. Les migrations SQL versionnent les évolutions du schéma.
+
+Le service IA utilise Python et FastAPI pour exposer les opérations d’extraction, de calcul de compatibilité et de traitement documentaire [6]. Le modèle d’encodage multilingue configuré produit des vecteurs de dimension 384. Le service d’assistance peut appeler Gemini lorsque la clé et le modèle sont configurés.
+
+Docker Compose décrit les services, les ports et les volumes. Cette organisation facilite le démarrage de l’environnement local. Les paramètres sensibles sont fournis par des variables d’environnement et doivent être protégés dans un déploiement réel.
+
+\section{Principales interfaces graphiques}
+\subsection{Page d’accueil et recherche des offres}
+La page d’accueil présente les opportunités publiées. Les filtres portent sur le mot-clé, la localisation, le contrat, l’expérience et les compétences. Le candidat peut ouvrir un aperçu puis accéder au détail d’une offre.
+
+Les captures d’interface suivantes utilisent des données fictives de démonstration. Les scores et les réponses affichés illustrent les écrans et ne constituent pas des mesures de validation du moteur IA.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{15-accueil-filtres.jpg}
+\caption{Page d’accueil et filtres des offres}
+\label{fig-15}
+\end{figure}
+La page d’accueil présente les offres disponibles et les filtres de recherche. Le candidat peut préciser un mot-clé, une localisation, un contrat, une expérience maximale ou une compétence avant d’examiner les résultats.
+
+\subsection{Authentification}
+Le formulaire de connexion recueille l’adresse électronique et le mot de passe. Une fois les identifiants validés, l’application dirige l’utilisateur vers l’espace correspondant à son rôle. Les erreurs sont affichées dans le formulaire.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{16-connexion.jpg}
+\caption{Interface de connexion}
+\label{fig-16}
+\end{figure}
+Le formulaire de connexion demande l’adresse électronique et le mot de passe. Des liens permettent d’accéder à la réinitialisation du mot de passe et à la création d’un compte candidat.
+
+\subsection{Espace candidat}
+Le tableau de bord rassemble les candidatures et leur état. Le profil professionnel permet de renseigner les expériences, diplômes, formations et compétences. Ces informations peuvent être complétées à partir des données extraites du CV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{17-tableau-bord-candidat.jpg}
+\caption{Tableau de bord du candidat}
+\label{fig-17}
+\end{figure}
+Le tableau de bord candidat rassemble le profil professionnel, les indicateurs de candidature et le suivi des dossiers. La progression visuelle permet de repérer l’étape courante d’une candidature.
+
+\subsection{Espace recruteur}
+Le recruteur dispose d’un tableau de bord et d’une liste de ses offres. Le formulaire de création permet de préciser les missions, les compétences et les conditions du poste. Une annonce peut être conservée comme brouillon avant publication.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{18-gestion-offres-recruteur.jpg}
+\caption{Gestion des offres du recruteur}
+\label{fig-18}
+\end{figure}
+La liste du recruteur affiche les offres, leur statut et le nombre de candidatures. Les actions permettent d’ouvrir les dossiers ou, selon le statut, de modifier et clôturer une offre.
+
+\subsection{Analyse des candidatures}
+Le détail d’une candidature présente le score sur 100, les composantes de l’évaluation et les éléments de preuve disponibles. Avec les paramètres par défaut, le calcul combine les compétences, la similarité et l’expérience avec des poids respectifs de 50 \%, 35 \% et 15 \%. Si l’expérience ne peut pas être déterminée, son poids est retiré du calcul et les autres poids sont renormalisés.
+
+Le score est obtenu en multipliant chaque composante normalisée par son poids, puis en divisant la somme par le total des poids actifs. Le résultat est multiplié par 100. Par exemple, avec des composantes de 0,8, 0,6 et 1, les poids par défaut donnent 76 sur 100. Cet exemple illustre le calcul et ne constitue pas un résultat expérimental.
+
+La similarité repose sur la recherche de passages proches des exigences de l’offre. Le calcul associe des indices lexicaux et vectoriels. Une compétence absente du texte extrait peut être signalée comme non détectée. Le recruteur doit vérifier les résultats et consulter le CV lorsque les éléments sont insuffisants.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{19-analyse-candidature.jpg}
+\caption{Détail de l’analyse d’une candidature}
+\label{fig-19}
+\end{figure}
+La fenêtre de détail présente le score de compatibilité et ses composantes, ainsi que les compétences et passages associés. Le recruteur peut consulter le CV et renseigner une décision. Les valeurs affichées dans cette capture sont des données de démonstration.
+
+\subsection{Espace administrateur}
+L’administrateur gère les comptes et les entreprises. Il peut associer un recruteur à une entreprise et gérer les documents accessibles aux utilisateurs autorisés. Le suivi de l’indexation indique si un document peut être exploité par l’assistant.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{20-gestion-entreprises.jpg}
+\caption{Gestion des entreprises}
+\label{fig-20}
+\end{figure}
+L’espace administrateur permet de renseigner une entreprise et d’accéder à sa fiche. Les actions disponibles servent notamment à gérer les associations avec les recruteurs et à ouvrir la gestion documentaire.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{20b-gestion-documents.jpg}
+\caption{Gestion des documents d’entreprise}
+\label{fig-21}
+\end{figure}
+Cette interface affiche les documents associés à une entreprise et leur état d’indexation. L’administrateur peut importer un fichier et définir sa visibilité pour les candidats, puis accéder aux actions de gestion des documents.
+
+\subsection{Assistant conversationnel}
+L’assistant présente l’historique des conversations, le choix du mode et la zone de saisie. Le mode documentaire recherche des passages dans les documents autorisés. Les modes offres et conseils utilisent un contexte adapté à la question. Les sources associées à une réponse sont affichées lorsqu’elles sont disponibles.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{21-assistant-conversationnel.jpg}
+\caption{Assistant conversationnel}
+\label{fig-22}
+\end{figure}
+L’assistant présente l’historique des conversations, le choix de l’entreprise et le type de question. L’exemple montre une réponse accompagnée d’une référence vers une offre. Le contenu affiché sert à illustrer l’interface de démonstration.
+
+\subsection{Vérification des parcours}
+Pendant l’audit, la compilation du frontend avec TypeScript et Vite ainsi que le lint ESLint ont réussi. La configuration Docker Compose a été validée. L’accès au moteur Docker était refusé dans l’environnement d’audit. Le démarrage des conteneurs et les réponses HTTP de bout en bout n’ont donc pas été vérifiés pendant cet audit.
+
+Pour évaluer le classement, un essai exploratoire a comparé deux CV fictifs, l’un orienté marketing digital et l’autre maintenance industrielle, pour une offre de marketing. Les scores affichés ont été de 39 et 23 sur 100. Le premier dossier affichait toutefois zéro compétence requise détectée malgré plusieurs mentions explicites. Ce résultat justifie de poursuivre les tests d’extraction et de correspondance avant de considérer le classement comme validé.
+
+Les essais doivent couvrir plusieurs domaines, des synonymes, des CV peu lisibles et des offres sans expérience minimale. La réponse du fournisseur de génération dépend de sa configuration et de sa disponibilité. Un test complet du chatbot avec une clé valide reste nécessaire pour confirmer la qualité des réponses générées. Le nom de modèle par défaut dans la configuration est gemini-3.8-flash. Sa disponibilité auprès du fournisseur n’a pas été vérifiée pendant l’audit.
+
+\section{Implémentation de l’interface React}
+Le frontend organise la navigation autour des espaces candidat, recruteur et administrateur. Les pages de consultation utilisent des composants de présentation communs. Le contexte d’authentification fournit les informations nécessaires à l’affichage des parcours protégés.
+
+La recherche des offres transmet les filtres à l’API et affiche les résultats retournés. Un état de chargement indique qu’une requête est en cours. Lorsque la liste est vide, un message permet de comprendre la situation et de modifier les critères.
+
+Le formulaire d’offre réunit les informations descriptives et les critères de sélection. La validation du navigateur améliore la saisie, tandis que le backend reste responsable de la validation définitive. Après une opération réussie, l’interface actualise les données affichées et présente une confirmation.
+
+\section{Implémentation du traitement asynchrone}
+Lors du dépôt, le service métier publie un événement après l’enregistrement du dossier. Le traitement IA écoute cet événement après validation de la transaction et s’exécute de manière asynchrone. Il marque le traitement comme en cours avant de lire le fichier et de demander son indexation.
+
+Le backend calcule le hash du fichier et transmet le document au service IA. Il enregistre les informations extraites dans le profil, puis appelle le calcul de compatibilité avec l’intitulé, la description, les compétences et l’expérience minimale de l’offre.
+
+Le résultat contient le score et son explication. Le backend enregistre aussi le détail JSON et passe l’état IA à terminé. En cas d’exception, l’état technique devient en échec. Les journaux permettent de rechercher la cause et l’utilisateur autorisé peut demander une nouvelle analyse.
+
+\section{Gestion des données de configuration}
+Les services utilisent des variables d’environnement pour leurs paramètres de connexion, leurs secrets et certaines options de traitement. Les fichiers d’exemple décrivent les noms attendus. Les valeurs privées doivent être conservées hors du dépôt et ne doivent pas figurer dans les captures du rapport.
+
+Le backend reçoit l’adresse JDBC de PostgreSQL et les informations de connexion. Le service IA utilise une URL de connexion adaptée à son pilote. Les deux doivent cibler la même base lorsqu’ils partagent les données d’indexation et les métadonnées documentaires.
+
+La configuration de Gemini comprend une clé et un nom de modèle. Leur disponibilité dépend du fournisseur et du compte configuré. Une erreur de quota, un délai dépassé ou une réponse inattendue doit être signalé comme une indisponibilité du service de génération. Les fonctionnalités métier doivent rester analysables indépendamment de cet incident.
+
+\section{Vérification de l’authentification}
+Un premier scénario consiste à ouvrir une session avec un compte valide et à vérifier que les pages visibles correspondent au rôle. Un second utilise un mot de passe incorrect et vérifie que l’accès est refusé. Un troisième contrôle qu’une requête protégée sans jeton ne retourne aucune donnée privée.
+
+Le test d’autorisation doit également utiliser deux comptes de recruteurs associés à des entreprises différentes. Le premier tente de consulter ou de modifier une offre appartenant à la seconde. Le résultat attendu est un refus, y compris lorsque l’identifiant de l’offre est connu.
+
+Pour la réinitialisation, il convient de vérifier la saisie d’un nouveau mot de passe puis la connexion avec celui-ci. Une limitation de tentatives peut empêcher immédiatement une nouvelle connexion après plusieurs échecs. Le délai et le message doivent être distingués d’un refus d’identifiants.
+
+\section{Vérification de la publication et du dépôt}
+Le scénario nominal commence par la création d’un brouillon complet. Après publication, le candidat recherche l’offre et ouvre son détail. Il joint un CV valide puis confirme son dépôt. Le recruteur vérifie la présence du dossier dans la liste de l’offre.
+
+Le scénario de doublon répète le dépôt sur la même offre avec le même candidat. Le serveur doit signaler le conflit. Un autre scénario clôture l’offre avant la confirmation du candidat. Le dépôt doit alors être refusé, même si la page de détail était encore ouverte dans le navigateur.
+
+Le contrôle du fichier comprend un PDF valide, un fichier dont l’extension a été changée et un document dépassant la taille autorisée. Les messages observés doivent être consignés avec le statut HTTP et le résultat visible. Les valeurs exactes dépendent du point d’entrée qui rejette le fichier.
+
+\section{Évaluation du classement sur des profils différents}
+Un essai exploratoire a comparé un CV de marketing digital et un CV de maintenance industrielle sur une offre de responsable marketing digital. Dans l’affichage communiqué, le compte ayant déposé le CV de marketing obtenait 39 sur 100 et le candidat de maintenance 23 sur 100.
+
+Dans cet essai antérieur, le profil marketing était classé devant le profil maintenance. Le premier résultat affichait zéro compétence reconnue sur dix, avec 68 pour cent de similarité et 100 pour cent d’expérience. Ces observations ne valident pas la version actuelle du moteur. Il convient de répéter l’essai avec les mêmes fichiers et de consigner les paramètres utilisés.
+
+Dans cet essai exploratoire, la liste des compétences de l’offre comprenait notamment Google Ads, Meta Ads, Google Analytics, SEO et SEA. Le CV marketing mentionnait plusieurs de ces termes. Il faut vérifier le texte effectivement extrait du PDF, les exigences transmises au moteur et la version du service exécutée avant d’attribuer la cause au seul algorithme.
+
+Le nom du compte affiché peut différer de celui écrit dans le CV. Le classement relie une candidature à un utilisateur de la plateforme. Cette distinction doit être prise en compte lors de la vérification des résultats et de la préparation des captures anonymisées.
+
+\section{Protocole d’évaluation reproductible}
+Le répertoire ai-service/eval contient un corpus synthétique de douze CV français et anglais, des annotations et un script d’évaluation. Le corpus permet de comparer des profils proches et hors sujet. Sa taille limitée ne permet pas de généraliser les résultats à toutes les professions.
+
+La précision mesure la proportion des compétences extraites qui sont pertinentes. Le rappel mesure la proportion des compétences attendues qui ont été retrouvées. Les deux indicateurs doivent être examinés ensemble, car un moteur peut obtenir une bonne précision en ne reconnaissant que quelques termes évidents.
+
+Le script prévoit également une corrélation de Spearman et une mesure NDCG à cinq positions pour comparer le classement à des annotations. La première examine la concordance des rangs. La seconde accorde davantage d’importance à la présence des profils pertinents en tête de liste.
+
+Le rapport d’évaluation présent dans le dépôt indique que les métriques n’ont pas encore été produites. Le script écrit dans PostgreSQL et remplace le fichier de résultats. Il doit être exécuté sur une base de test avant de publier des mesures. Il faut exécuter le script avec PostgreSQL, pgvector et le modèle disponible, puis reporter les valeurs obtenues avec la date, la configuration et les limites du corpus.
+
+\section{Tests automatisés et critères de validation}
+Les tests Python présents portent sur l’extraction et le calcul de score. Deux tests de rag.py utilisent une simulation de load\_chunks qui accepte un seul argument alors que le code lui en transmet deux. Les tests Java concernent les offres et les conversations. Leurs résultats n’ont pas été confirmés pendant cet audit, faute de pytest et de Maven dans l’environnement disponible.
+
+Les tests d’intégration doivent compléter ces vérifications. Ils doivent contrôler la communication HTTP entre services, la persistance des données et le comportement lorsqu’un service est indisponible. Une simulation de réponse IA permet d’évaluer la réaction du backend sans dépendre d’un fournisseur externe.
+
+Une recette manuelle peut suivre le scénario de bout en bout avec deux comptes et une entreprise de test. Les observations doivent distinguer résultat attendu, résultat obtenu et état de validation. Une capture ne remplace pas un contrôle d’autorisation effectué par une requête directe.
+
+\section{Limites techniques et perspectives}
+Les PDF numérisés peuvent nécessiter une reconnaissance optique. Les tableaux, colonnes et pictogrammes compliquent parfois l’ordre du texte. Une amélioration consiste à comparer le contenu extrait avec le document visible et à enregistrer les erreurs de traitement de manière exploitable.
+
+La détection de compétences reste sensible aux synonymes et aux formulations propres à chaque domaine. Une évaluation multi-domaines peut aider à ajuster les seuils et à mesurer les faux positifs. L’ajout de nouvelles données annotées doit respecter la confidentialité et documenter les critères de pertinence.
+
+La préparation d’un déploiement réel demanderait des mesures complémentaires, dont la sauvegarde et la restauration testées, la rotation des secrets, la supervision et une politique de conservation des documents. Il faudrait également examiner les risques de biais et conserver une possibilité de révision humaine des décisions.
+
+\section{Diagnostic d’une intégration locale}
+Le démarrage commence par la disponibilité du moteur Docker et des ressources nécessaires aux images et volumes. Docker Compose crée un réseau interne et lance les services selon leurs dépendances. Le contrôle de santé de PostgreSQL indique que le serveur répond aux vérifications configurées.
+
+Une erreur d’authentification PostgreSQL peut survenir lorsque le mot de passe d’un volume existant diffère de celui déclaré dans l’environnement. Les variables d’initialisation sont appliquées lors de la création du répertoire de données. La correction doit préserver les données et synchroniser le rôle de base avec la configuration des services.
+
+Une fois les conteneurs démarrés, le navigateur accède au frontend sur le port publié. La documentation OpenAPI du backend permet d’examiner les routes. Le contrôle HTTP du service IA confirme que le processus répond, tandis qu’un essai d’indexation permet de vérifier le modèle et la connexion vectorielle.
+
+\section{Observation et reproductibilité des essais}
+Pour chaque essai, nous recommandons de consigner la version du code, la date, les paramètres de l’offre, les fichiers fictifs utilisés et les états des services. Les résultats doivent être associés aux identifiants des dossiers de test afin d’éviter une confusion entre le nom du compte et celui du CV.
+
+Lors d’un classement, la fiche de résultat doit relever les composantes, les compétences détectées, les compétences absentes et les passages justificatifs. La comparaison avec une annotation humaine permet d’identifier la nature des écarts. Les valeurs doivent être conservées avant toute modification des paramètres.
+
+Une nouvelle version du moteur peut être évaluée sur le même corpus. Les résultats précédents sont conservés pour comparer la précision, le rappel et les rangs. Un changement de modèle exige de vérifier la réindexation des vecteurs et de documenter les nouvelles conditions expérimentales.
+
+\section{Maintenance et évolution du système}
+Une évolution du modèle relationnel passe par une migration versionnée. La migration doit être testée sur une base vide et sur une copie représentative d’une base existante. Les changements de contraintes doivent tenir compte des données déjà enregistrées.
+
+Une évolution des contrats HTTP doit être répercutée dans les types du frontend et les objets de transfert du backend. Les tests de parcours détectent les incompatibilités que la compilation de chaque composant isolé peut laisser passer. La documentation OpenAPI constitue un point de comparaison des contrats.
+
+Le remplacement d’un modèle d’encodage implique de réexaminer les seuils de similarité et de reconstruire les index concernés. Une procédure de retour arrière doit conserver les informations nécessaires à la restauration. Les mesures de qualité et de latence permettent de comparer les versions.
+
+\section{Contrats d’échange de l’API}
+Le tableau présente un échantillon des routes du backend. Les méthodes HTTP traduisent l’intention de l’opération. Les ressources protégées nécessitent un jeton valide et les contrôles métier associés. La documentation OpenAPI du backend permet de consulter les schémas complets des requêtes et réponses.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Exemples de routes du backend}\label{tab-25}\\
+\toprule
+\textbf{Méthode et route} & \textbf{Responsabilité} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Méthode et route} & \textbf{Responsabilité} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+POST /api/auth/login & Vérifier les identifiants et ouvrir une session. \\
+POST /api/auth/register & Créer un compte candidat. \\
+POST /api/auth/forgot-password & Initier la réinitialisation du mot de passe. \\
+POST /api/auth/reset-password & Valider le jeton et changer le mot de passe. \\
+GET /api/jobs & Rechercher les offres publiées avec filtres et pagination. \\
+GET /api/jobs/\{id\} & Consulter le détail public d’une offre. \\
+POST /api/jobs/\{id\}/apply & Déposer un CV en multipart et créer une candidature. \\
+POST /api/recruiter/jobs & Créer un brouillon associé à une entreprise. \\
+PUT /api/recruiter/jobs/\{id\} & Modifier une offre dans le périmètre autorisé. \\
+POST /api/recruiter/jobs/\{id\}/publish & Publier un brouillon valide. \\
+POST /api/recruiter/jobs/\{id\}/close & Clôturer une offre publiée. \\
+GET /api/recruiter/jobs/\{id\}/applications & Consulter les dossiers de l’offre. \\
+PATCH /api/applications/\{id\}/status & Modifier le statut et enregistrer l’historique. \\
+POST /api/applications/\{id\}/analyze & Demander une nouvelle analyse autorisée. \\
+GET /api/candidate/applications & Consulter les candidatures du compte connecté. \\
+POST /api/admin/entreprises/\{id\}/documents & Importer un document d’entreprise. \\
+POST /api/chat/conversations & Créer une conversation liée à un utilisateur. \\
+POST /api/chat/conversations/\{id\}/messages & Poser une question dans une conversation. \\
+GET /api/notifications & Consulter les notifications du compte. \\
+\end{longtable}
+\endgroup
+\section{Contrats du service IA}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Contrats du service IA}\label{tab-26}\\
+\toprule
+\textbf{Point d’entrée} & \textbf{Entrée et résultat} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Point d’entrée} & \textbf{Entrée et résultat} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+POST /index-resume & PDF et identifiant de candidature, empreinte facultative. Retourne les données extraites et le nombre de passages. \\
+POST /match & Identifiant de candidature, empreinte éventuelle et critères de l’offre. Retourne score, composantes, preuves et explication. \\
+POST /documents/index & Fichier, identifiant et version du document. Retourne le nombre de segments indexés. \\
+POST /documents/search & Entreprise, question et visibilité. Retourne les passages proches avec leurs références. \\
+POST /chat/generate & Question, mode, contexte et historique limité. Retourne le texte généré. \\
+GET /health & Vérification de disponibilité du processus HTTP. \\
+\end{longtable}
+\endgroup
+Les routes documentaires et de génération du service IA contrôlent un jeton interne. Les routes /index-resume et /match ne le contrôlent pas. Une exposition de ces routes doit être évitée jusqu’au renforcement de leur contrôle d’accès. Le contrôle de santé HTTP ne vérifie pas à lui seul l’accès au modèle d’encodage ou au fournisseur de génération. Une vérification de bout en bout complète donc le contrôle du processus.
+
+\section{Correspondance entre composants et fichiers}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Correspondance entre composants et fichiers}\label{tab-27}\\
+\toprule
+\textbf{Composant} & \textbf{Responsabilité et emplacement} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Composant} & \textbf{Responsabilité et emplacement} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Interface & frontend/src/pages : écrans par parcours. frontend/src/components : composants partagés. frontend/src/api.ts : accès à l’API. \\
+Contrôleurs & backend/src/main/java/com/recrutement/controller : réception des requêtes et délégation. \\
+Services métier & backend/src/main/java/com/recrutement/service : règles d’accès, orchestration et traitements. \\
+Persistance & backend/src/main/java/com/recrutement/entity et repository : entités et accès aux données. \\
+Extraction & ai-service/app/extraction.py : texte PDF, compétences, dates et informations structurées. \\
+Classement & ai-service/app/rag.py : recherche de preuves et calcul des composantes. \\
+Vecteurs & ai-service/app/store.py : encodage, stockage et recherche dans PostgreSQL. \\
+Assistant & ai-service/app/company\_\allowbreak{}documents.py et gemini\_\allowbreak{}chat.py : indexation documentaire et génération. \\
+Évaluation & ai-service/eval : corpus synthétique, annotations et script de calcul. \\
+\end{longtable}
+\endgroup
+\section{Conclusion}
+La réalisation associe des interfaces de gestion à des services d’analyse et de recherche documentaire. Le build frontend, le lint et la validation de la configuration Compose ont réussi pendant l’audit. La validation de bout en bout et l’évaluation du classement restent à compléter.
+
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+Le projet TalentLens avait pour objectif de réunir les opérations de recrutement et d’assister l’examen des candidatures. Nous avons conçu une application permettant de publier des offres, de déposer un CV, de suivre les statuts et de gérer les entreprises. La séparation entre l’interface, le backend et le service IA facilite l’évolution des composants.
+
+L’analyse des CV associe extraction, recherche de passages pertinents et calcul d’un score de compatibilité. L’assistant conversationnel exploite les documents et les offres autorisés pour produire des réponses accompagnées de références lorsque celles-ci sont disponibles. Ces fonctions soutiennent le travail des utilisateurs et nécessitent une vérification humaine des résultats.
+
+La compilation du frontend et la validation de la configuration Compose ont réussi pendant l’audit. Les tests Java et Python ainsi que le démarrage des conteneurs restent à vérifier dans un environnement équipé des outils nécessaires. Les essais exploratoires antérieurs ont révélé des limites de détection des compétences. Une évaluation sur des ensembles de CV plus variés, des mesures de qualité du classement et des tests approfondis de confidentialité constituent des pistes d’amélioration.
+
+\chapter*{Bibliographie et webographie}
+\addcontentsline{toc}{chapter}{Bibliographie et webographie}
+\section{Bibliographie}
+[1] ROQUES, Pascal. UML 2 par la pratique, études de cas et exercices corrigés. 5e édition, Eyrolles, 2006.
+
+[2] LEWIS, Patrick et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in Neural Information Processing Systems, 2020. https://arxiv.org/abs/2005.11401
+
+\section{Webographie}
+[3] React. Documentation officielle, concepts des composants et interfaces. https://react.dev/learn
+
+[4] Spring. Documentation de référence Spring Boot. https://docs.spring.io/spring-boot/reference/
+
+[5] pgvector. Documentation de l’extension vectorielle pour PostgreSQL. https://github.com/pgvector/pgvector
+
+[6] FastAPI. Guide utilisateur. https://fastapi.tiangolo.com/tutorial/
+
+[7] Docker. Documentation de Docker Compose. https://docs.docker.com/compose/
+
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+\section*{Grille de recette détaillée}
+Les fiches ci-dessous constituent un protocole à exécuter dans un environnement de test. Les résultats attendus sont des critères de validation. Une exécution doit renseigner séparément la date, la version testée, les observations et le verdict.
+
+\section*{REC-01 --- Connexion valide}
+Préparation --- Compte candidat actif.
+
+Manipulation --- Saisir des identifiants valides puis ouvrir l’espace personnel.
+
+Résultat attendu --- Session ouverte et espace candidat visible.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-02 --- Connexion invalide}
+Préparation --- Compte existant.
+
+Manipulation --- Saisir un mot de passe incorrect.
+
+Résultat attendu --- Aucune session ouverte et message d’erreur visible.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-03 --- Compte désactivé}
+Préparation --- Compte de test désactivé.
+
+Manipulation --- Tenter de se connecter avec ses identifiants.
+
+Résultat attendu --- Accès refusé.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-04 --- Jeton absent}
+Préparation --- API disponible.
+
+Manipulation --- Appeler une route protégée sans jeton.
+
+Résultat attendu --- Réponse de refus sans données privées.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-05 --- Publication}
+Préparation --- Recruteur associé à une entreprise.
+
+Manipulation --- Créer un brouillon puis le publier.
+
+Résultat attendu --- Offre visible dans les résultats publics.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-06 --- Clôture}
+Préparation --- Offre publiée.
+
+Manipulation --- Clôturer puis rechercher l’offre publiquement.
+
+Résultat attendu --- Offre absente des résultats publiés.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-07 --- Filtre de contrat}
+Préparation --- Offres de contrats différents.
+
+Manipulation --- Sélectionner un type de contrat.
+
+Résultat attendu --- Chaque résultat respecte le filtre.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-08 --- Filtres combinés}
+Préparation --- Offres de lieux différents.
+
+Manipulation --- Combiner lieu et compétence puis réinitialiser.
+
+Résultat attendu --- Résultats cohérents puis liste élargie.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-09 --- Dépôt valide}
+Préparation --- Offre publiée, candidat connecté.
+
+Manipulation --- Joindre un PDF valide et confirmer.
+
+Résultat attendu --- Dossier enregistré et visible dans le suivi.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-10 --- Double dépôt}
+Préparation --- Candidature déjà enregistrée.
+
+Manipulation --- Postuler une seconde fois à la même offre.
+
+Résultat attendu --- Conflit et absence de second dossier.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-11 --- Offre clôturée pendant le dépôt}
+Préparation --- Page de détail ouverte.
+
+Manipulation --- Clôturer l’offre puis confirmer le dépôt.
+
+Résultat attendu --- Dépôt refusé par le serveur.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-12 --- PDF invalide}
+Préparation --- Candidat connecté.
+
+Manipulation --- Transmettre un fichier non PDF renommé.
+
+Résultat attendu --- Fichier refusé, erreur compréhensible.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-13 --- Analyse indisponible}
+Préparation --- Candidature enregistrée.
+
+Manipulation --- Simuler une erreur du service IA pendant l’analyse.
+
+Résultat attendu --- Candidature conservée et état IA en échec.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-14 --- Relance}
+Préparation --- Dossier en échec, recruteur autorisé.
+
+Manipulation --- Rétablir le service et demander une analyse.
+
+Résultat attendu --- Nouvel état de traitement puis résultat ou erreur explicite.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-15 --- Décision}
+Préparation --- Dossier accessible.
+
+Manipulation --- Modifier le statut et consulter l’historique.
+
+Résultat attendu --- Statut, historique et notification cohérents.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-16 --- Isolation des entreprises}
+Préparation --- Deux entreprises et deux recruteurs.
+
+Manipulation --- Tenter de lire le dossier de l’autre entreprise.
+
+Résultat attendu --- Accès refusé sans contenu du dossier.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-17 --- Document privé}
+Préparation --- Document privé indexé.
+
+Manipulation --- Poser une question depuis un compte candidat.
+
+Résultat attendu --- Aucun passage privé dans le contexte ou la réponse.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-18 --- Source modifiée}
+Préparation --- Conversation avec source documentaire.
+
+Manipulation --- Modifier la version du document puis rouvrir l’historique.
+
+Résultat attendu --- Ancienne réponse inaccessible si la source n’est plus autorisée.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-19 --- Aucune preuve}
+Préparation --- Entreprise sans document pertinent.
+
+Manipulation --- Poser une question documentaire hors corpus.
+
+Résultat attendu --- Message signalant l’insuffisance des sources.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-20 --- Classement comparé}
+Préparation --- Deux CV aux profils différents.
+
+Manipulation --- Déposer les CV pour la même offre et comparer les détails.
+
+Résultat attendu --- Scores et preuves examinables, écarts expliqués manuellement.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-21 --- Expérience inconnue}
+Préparation --- CV sans durée exploitable.
+
+Manipulation --- Demander une analyse avec expérience minimale positive.
+
+Résultat attendu --- Composante expérience indéterminée et poids redistribués.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{REC-22 --- Affichage mobile}
+Préparation --- Navigateur en largeur étroite.
+
+Manipulation --- Parcourir les offres et ouvrir les formulaires au clavier.
+
+Résultat attendu --- Contenu utilisable et focus visible.
+
+Résultat observé, date et verdict --- À compléter après exécution.
+
+\section*{Annexe A --- Scénarios de vérification}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.36\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Scénarios de test fonctionnel}\label{tab-28}\\
+\toprule
+\textbf{Scénario} & \textbf{Résultat attendu} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Scénario} & \textbf{Résultat attendu} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Connexion valide & Accès à l’espace du rôle authentifié. \\
+Mot de passe incorrect & Message d’erreur sans ouverture de session. \\
+Publication d’une offre & L’offre apparaît dans les résultats publics. \\
+Candidature en double & Le second dépôt est refusé. \\
+CV adapté et CV hors domaine & Les éléments détectés et les scores sont examinés manuellement. \\
+Document privé & Un utilisateur sans autorisation ne peut pas consulter son contenu. \\
+Question documentaire & La réponse cite les sources accessibles ou indique la limite. \\
+\end{longtable}
+\endgroup
+Les scénarios de cette annexe décrivent les résultats attendus. Ils constituent une grille de vérification à compléter avec les résultats des essais réalisés.
+
+\end{document}

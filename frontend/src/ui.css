@@ -1,0 +1,219 @@
+/* Éléments partagés de l’interface TalentLens */
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { letter-spacing: -.035em; }
+h1 { font-size: clamp(1.85rem, 3.4vw, 2.6rem); }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+h3 { font-size: 1.15rem; }
+p { line-height: 1.6; }
+.topbar {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 1px 8px rgb(25 43 76 / 5%);
+}
+.brand { font-weight: 700; }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--card);
+  border-radius: var(--radius-small);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+.nav a { color: var(--muted); font-weight: 600; border-radius: var(--radius-small); }
+.nav a.active { color: var(--primary-dark); background: #e9eeff; }
+.right { gap: var(--space-3); }
+.page-heading { margin: 8px 0 var(--space-6); }
+.page-heading p { color: var(--muted); }
+.card, .jobs-filter-panel, .opportunity-card, .notif-panel, .modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--surface-shadow);
+}
+.card { padding: var(--space-6); }
+.table-wrap { padding: 0; overflow-x: auto; }
+.form { gap: var(--space-4); }
+.form.narrow { padding: clamp(22px, 4vw, 34px); }
+.form-row { gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+label { gap: var(--space-2); color: var(--text); font-weight: 600; }
+input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  color: var(--text);
+}
+textarea { resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--primary); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgb(56 89 199 / 15%);
+}
+.btn {
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  transition: transform var(--motion) var(--ease-out), background-color var(--motion) var(--ease-out),
+    box-shadow var(--motion) var(--ease-out), border-color var(--motion) var(--ease-out);
+}
+.btn.small { min-height: 36px; padding: 6px 11px; }
+.btn:not(:disabled):active { transform: scale(.98); }
+.btn:disabled { opacity: .58; }
+.btn.ghost { background: var(--card); }
+.btn.ghost:hover { background: var(--surface-muted); }
+th, td { padding: 14px 16px; }
+th { background: var(--surface-muted); color: var(--muted); }
+tbody tr { transition: background-color var(--motion) var(--ease-out); }
+.badge, .chip, .skill-tag, .opportunity-contract { border-radius: var(--radius-small); }
+.badge { padding: 5px 10px; }
+.stats { gap: var(--space-4); }
+.stat strong { color: var(--primary-dark); letter-spacing: -.045em; }
+.jobs-hero {
+  background: #203e82;
+  border-radius: var(--radius);
+  min-height: 240px;
+  padding: clamp(26px, 4vw, 48px);
+}
+.jobs-hero p { color: #e0e9ff; }
+.jobs-filter-panel { margin: var(--space-4) 0 var(--space-8); padding: var(--space-6); }
+.jobs-grid, .company-grid { gap: var(--space-4); }
+.opportunity-card { padding: 0; }
+.opportunity-card summary { padding: var(--space-6); }
+.opportunity-card h3 { font-size: 1.2rem; }
+.opportunity-contract, .skill-tag {
+  background: var(--surface-muted);
+  color: var(--primary-dark);
+  padding: 4px 9px;
+}
+.opportunity-date, .opportunity-prompt { color: var(--muted); }
+.jobs-empty-state {
+  background: var(--card);
+  border: 1px dashed var(--field-border);
+  border-radius: var(--radius);
+  padding: var(--space-8);
+}
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--field-border);
+  border-radius: var(--radius);
+}
+.empty-state h3, .empty-state p { margin: 0; }
+.empty-state p { max-width: 460px; color: var(--muted); }
+.empty-state .btn { margin-top: var(--space-2); }
+.empty-state-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--primary-dark);
+  background: var(--surface-muted);
+  border-radius: var(--radius);
+}
+.company-grid .card { min-width: 0; }
+.candidate-profile details, .profile-entry { border-color: var(--border); }
+.chat-bubble { background: var(--surface-muted); }
+.chat-bubble.from-user { background: #e7edff; }
+.notif-panel, .modal { box-shadow: var(--raised-shadow); }
+.notif-panel, .modal { animation: surface-enter var(--motion) var(--ease-out) both; }
+.page-content { animation: page-enter 200ms var(--ease-out) backwards; }
+.jobs-grid > .opportunity-card, .company-grid > .card {
+  animation: page-enter 200ms var(--ease-out) backwards;
+}
+.jobs-grid > :nth-child(2), .company-grid > :nth-child(2) { animation-delay: 30ms; }
+.jobs-grid > :nth-child(3), .company-grid > :nth-child(3) { animation-delay: 60ms; }
+.jobs-grid > :nth-child(4), .company-grid > :nth-child(4) { animation-delay: 90ms; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes surface-enter {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--surface-shadow); }
+  .btn.ghost:not(:disabled):hover { box-shadow: none; }
+  .opportunity-card:hover, .company-grid > .card:hover, .job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--raised-shadow);
+    border-color: var(--field-border);
+  }
+  tbody tr:hover { background: var(--surface-muted); }
+}
+.opportunity-card, .company-grid > .card {
+  transition: transform var(--motion) var(--ease-out), box-shadow var(--motion) var(--ease-out),
+    border-color var(--motion) var(--ease-out);
+}
+.loading-skeleton {
+  display: grid;
+  gap: 12px;
+  padding: var(--space-6);
+  margin: var(--space-4) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-small);
+  background: var(--surface-muted);
+  animation: skeleton-pulse 1.3s ease-in-out infinite alternate;
+}
+.skeleton-title { width: 38%; height: 19px; }
+.skeleton-short { width: 65%; }
+@keyframes skeleton-pulse { to { opacity: .45; } }
+.toast {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 12px 10px 16px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--raised-shadow);
+  animation: page-enter var(--motion) var(--ease-out) both;
+}
+.toast > .ui-icon { color: var(--ok); }
+.toast .icon-btn { margin-left: auto; }
+@media (max-width: 760px) {
+  .card, .jobs-filter-panel { padding: var(--space-4); }
+  .table-wrap, .opportunity-card { padding: 0; }
+  .opportunity-card summary { padding: var(--space-4); }
+  .jobs-hero { min-height: 0; padding: var(--space-6); }
+  .jobs-filter-panel { margin: var(--space-4) 0 var(--space-6); }
+  .right .user { max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

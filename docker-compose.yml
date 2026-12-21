@@ -1,0 +1,82 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: recrutement-db
+    environment:
+      POSTGRES_DB: recrutement
+      POSTGRES_USER: recrutement
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-recrutement}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recrutement"]
+      interval: 5s
+      retries: 10
+
+  ai-service:
+    build: ./ai-service
+    container_name: recrutement-ai
+    env_file: ./ai-service/.env
+    environment:
+      DATABASE_URL: postgresql://recrutement:${DB_PASSWORD:-recrutement}@db:5432/recrutement
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-local-recrutia-internal-change-me}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-60}
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    container_name: recrutement-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/recrutement
+      DB_USER: recrutement
+      DB_PASSWORD: ${DB_PASSWORD:-recrutement}
+      AI_SERVICE_URL: http://ai-service:8001
+      UPLOAD_DIR: /data/uploads
+      DOCUMENT_UPLOAD_DIR: /data/documents
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-local-recrutia-internal-change-me}
+      JWT_SECRET: ${JWT_SECRET:-change-me-please-change-me-please-1234567890}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@12345}
+      SEED_RECRUITER_PASSWORD: ${SEED_RECRUITER_PASSWORD:-Recruteur@12345}
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads:/data/uploads
+      - documents:/data/documents
+    depends_on:
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: recrutement-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  uploads:
+  documents:

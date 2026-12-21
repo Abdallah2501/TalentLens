@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: recrutement-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/recrutement}
+    username: ${DB_USER:recrutement}
+    password: ${DB_PASSWORD:recrutement}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: true
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+app:
+  jwt:
+    # Au moins 32 caractères. À changer en production (variable d'environnement JWT_SECRET).
+    secret: ${JWT_SECRET:change-me-please-change-me-please-1234567890}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  document-dir: ${DOCUMENT_UPLOAD_DIR:./documents}
+  chat:
+    internal-token: ${INTERNAL_SERVICE_TOKEN:local-recrutia-internal-change-me}
+  ai:
+    url: ${AI_SERVICE_URL:http://localhost:8001}
+  seed:
+    admin-email: ${SEED_ADMIN_EMAIL:admin@recrutement.ma}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@12345}
+    recruiter-email: ${SEED_RECRUITER_EMAIL:recruteur@recrutement.ma}
+    recruiter-password: ${SEED_RECRUITER_PASSWORD:Recruteur@12345}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
