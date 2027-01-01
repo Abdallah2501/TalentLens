@@ -20,11 +20,13 @@ public class AiClient {
 
     private final RestClient client;
 
-    public AiClient(@Value("${app.ai.url}") String baseUrl) {
+    public AiClient(@Value("${app.ai.url}") String baseUrl,
+                    @Value("${app.chat.internal-token}") String token) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(5_000);
         factory.setReadTimeout(180_000); // le premier appel charge le modèle d'embeddings
-        this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
+        this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory)
+                .defaultHeader("X-Internal-Token", token).build();
     }
 
     public ResumeIndexResponse indexResume(long resumeId, String resumeHash, byte[] pdf, String filename) {

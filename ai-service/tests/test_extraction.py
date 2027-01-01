@@ -48,3 +48,18 @@ Google Ads, Analyse de données, Gestion de projet
     assert len(diploma) == 1 and diploma[0].graduation_year == 2020
     assert len(training) == 1 and training[0].title == "Google Analytics"
     assert {"Google Ads", "Analyse de données", "Gestion de projet"} <= set(skills)
+
+
+def test_marketing_skills_are_extracted_from_cv_section():
+    cv = """PROFIL
+Responsable Marketing Digital avec trois ans d’expérience.
+
+COMPÉTENCES
+Google Ads, Meta Ads, Google Analytics 4, SEO, SEA,
+Content Marketing, Data Analysis, Social Media Management, Communication.
+"""
+    skills = set(extract_profile_skills(cv))
+    assert {
+        "Google Ads", "Meta Ads", "Google Analytics 4", "SEO", "SEA",
+        "Content Marketing", "Data Analysis", "Social Media Management", "Communication",
+    } <= skills

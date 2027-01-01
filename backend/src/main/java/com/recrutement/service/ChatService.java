@@ -182,7 +182,7 @@ public class ChatService {
                     + "COALESCE((SELECT string_agg(c.name, ', ') FROM job_offer_competencies jc JOIN competencies c ON c.id=jc.competency_id WHERE jc.job_offer_id=j.id),'') AS skills FROM job_offers j "
                     + "WHERE j.status='PUBLISHED' " + (companyId == null ? "" : "AND j.company_id=? ")
                     + (c.getOffer() == null ? "" : "AND j.id=? ")
-                    + "ORDER BY j.published_at DESC NULLS LAST LIMIT 100";
+                    + "ORDER BY j.published_at DESC NULLS LAST LIMIT 10";
                 List<Object> args = new ArrayList<>();
                 if (companyId != null) args.add(companyId);
                 if (c.getOffer() != null) args.add(c.getOffer().getId());

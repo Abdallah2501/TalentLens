@@ -1,9 +1,11 @@
 # Évaluation du moteur de matching
 
-Le corpus de 12 CV synthétiques FR/EN et de 3 offres, avec annotations manuelles, est prêt dans ce dossier. Le rapport chiffré n'a pas encore été produit : l'exécution de `evaluate.py` nécessite PostgreSQL avec pgvector et le modèle Sentence Transformers. Le moteur de base de données Docker n'était pas joignable pendant cette session. Aucune métrique n'est donc présentée comme mesurée.
+L’évaluation n’a pas été exécutée dans cet état du projet. Aucune valeur de précision, rappel, Spearman ou NDCG@5 n’est donc publiée.
 
-Lancer `python ai-service/eval/evaluate.py` après `docker compose up -d db ai-service` (ou dans l'environnement du service IA). Le script indexe les CV, calcule précision/rappel de l'extraction, Spearman et NDCG@5, puis remplace ce rapport par les valeurs observées.
+Le jeu préparé contient 12 CV synthétiques français et anglais, 3 offres et des classements annotés manuellement. Le script calcule la précision et le rappel de l’extraction des compétences, puis Spearman et NDCG@5 sur le classement produit par le score. Ces données de petite taille ne permettent pas de généraliser les résultats à des CV réels.
 
-Réglages actuellement retenus comme valeurs initiales : poids compétences 0,50, sémantique 0,35, expérience 0,15; calibration cosinus 0,20–0,60; seuil de correspondance sémantique d'une compétence 0,55 après calibration. Les compétences listées dans l'offre sont comparées directement au texte du CV, même si elles ne figurent pas dans `skills.json`; en l'absence de mention littérale, le retrieval vectoriel cherche une formulation équivalente dans les trois meilleurs passages. Pour chaque mission, le retrieval combine 65 % similarité vectorielle calibrée et 35 % recouvrement lexical. Ces paramètres initiaux doivent être calibrés sur des offres et CV réels de plusieurs domaines avant de considérer les scores comme validés.
+Par sécurité, l’exécution exige `TALENTLENS_EVAL_DATABASE_URL` vers une base dédiée dont le nom se termine par `_test` ou `_eval`. Le script refuse de poursuivre si cette variable est absente ou si le nom ne respecte pas cette convention. Il faut créer cette base avant l’évaluation et ne pas utiliser la base contenant les données applicatives.
 
-Limites : le jeu est synthétique, petit, et son classement est annoté à la main. Il ne représente pas les CV réels ni une validation statistique de l'équité. La durée d'expérience déduite de plages de dates additionne les périodes détectées et peut compter des périodes qui se chevauchent; elle doit rester un indice à vérifier par le recruteur.
+Paramètres configurés : poids compétences 0,50, sémantique 0,35, expérience 0,15; calibration cosinus 0,20–0,60; seuil sémantique 0,55 après calibration. Le retrieval des missions combine 65 % de similarité calibrée et 35 % de recouvrement lexical. Ce sont des valeurs configurées, pas des paramètres optimisés sur le corpus.
+
+Limites : le corpus synthétique est petit et annoté manuellement. Les expériences extraites à partir de plages de dates peuvent additionner des périodes qui se chevauchent. Le score reste une aide à l’analyse et demande une revue humaine.
