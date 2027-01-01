@@ -1,7 +1,7 @@
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 
 from . import extraction, rag, store
-from .company_documents import router as documents_router
+from .company_documents import authorize, router as documents_router
 from .gemini_chat import router as chat_router
 from .schemas import IndexResponse, MatchRequest, MatchResponse
 
@@ -18,8 +18,10 @@ def health():
 
 
 @app.post("/index-resume", response_model=IndexResponse)
-async def index_resume(resume_id: int = Form(...), file: UploadFile = File(...), resume_hash: str | None = Form(None)):
+async def index_resume(resume_id: int = Form(...), file: UploadFile = File(...), resume_hash: str | None = Form(None),
+                       x_internal_token: str | None = Header(None)):
     """Extrait, structure, découpe et indexe un CV PDF (vecteurs dans pgvector)."""
+    authorize(x_internal_token)
     data = await file.read()
     if not data.startswith(b"%PDF"):
         raise HTTPException(400, "Le fichier doit être un PDF valide.")
@@ -59,8 +61,9 @@ async def index_resume(resume_id: int = Form(...), file: UploadFile = File(...),
 
 
 @app.post("/match", response_model=MatchResponse)
-def match(req: MatchRequest):
+def match(req: MatchRequest, x_internal_token: str | None = Header(None)):
     """Score de compatibilité CV/offre avec preuves et explication."""
+    authorize(x_internal_token)
     try:
         return rag.match(req)
     except ValueError as e:
