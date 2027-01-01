@@ -28,3 +28,27 @@ def test_candidate_name_does_not_change_score(monkeypatch):
     monkeypatch.setattr(rag.store, "load_chunks", lambda _id, _hash=None: ["Amina El Amrani. Java Spring Boot PostgreSQL React"])
     changed_name_score = rag.match(MatchRequest(resume_id=1, job=job)).score
     assert changed_name_score == score
+
+
+def test_marketing_cv_matches_literal_open_vocabulary_skills(monkeypatch):
+    required = [
+        "Google Ads", "Google Analytics", "Content Marketing", "Data Analysis", "SEO",
+        "Social Media Management", "Meta Ads", "SEA", "Marketing Digital", "Communication",
+    ]
+    cv = """Responsable Marketing Digital
+Google Ads et Meta Ads
+Google Analytics 4, SEO, SEA
+Content Marketing et Data Analysis
+Social Media Management et Communication
+"""
+    monkeypatch.setattr(rag.store, "load_chunks", lambda _id, _hash=None: [cv])
+    monkeypatch.setattr(rag.store, "search", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(rag.extraction, "extract_experience_years", lambda _: 3.0)
+    monkeypatch.setattr(rag.llm, "explain", lambda *_: "Test synthétique")
+    result = rag.match(MatchRequest(resume_id=910001, job=JobOffer(
+        title="Responsable Marketing Digital", description="Piloter la stratégie marketing digitale.",
+        required_skills=required, min_experience_years=3)))
+
+    assert result.matched_skills == required
+    assert result.missing_skills == []
+    assert result.breakdown.skills == 1.0
