@@ -1,14 +1,24 @@
 """Évaluation hors ligne du moteur actuel; nécessite PostgreSQL/pgvector et le modèle d'embeddings."""
 import json
+import os
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from app import extraction, rag, store  # noqa: E402
-from app.schemas import JobOffer, MatchRequest  # noqa: E402
 
 EVAL = Path(__file__).resolve().parent
+
+
+def evaluation_database_url():
+    database_url = os.getenv("TALENTLENS_EVAL_DATABASE_URL", "")
+    if not database_url:
+        raise SystemExit("Définir TALENTLENS_EVAL_DATABASE_URL vers une base dédiée de test (*_test ou *_eval).")
+    database_name = urlparse(database_url).path.rsplit("/", 1)[-1].lower()
+    if not (database_name.endswith("_test") or database_name.endswith("_eval")):
+        raise SystemExit("Refus d’écrire les CV synthétiques : le nom de base doit finir par _test ou _eval.")
+    return database_url
 
 
 def ndcg(ranking, predicted, k=5):
@@ -26,6 +36,11 @@ def spearman(expected, predicted):
 
 
 def main():
+    os.environ["DATABASE_URL"] = evaluation_database_url()
+
+    from app import extraction, rag, store  # noqa: E402
+    from app.schemas import JobOffer, MatchRequest  # noqa: E402
+
     truth = json.loads((EVAL / "ground_truth.json").read_text(encoding="utf-8"))
     profiles = {}
     for i, path in enumerate(sorted((EVAL / "cvs").glob("*.txt")), start=910000):
